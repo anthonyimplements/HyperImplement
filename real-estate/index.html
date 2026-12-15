@@ -673,7 +673,7 @@
           <p class="label">3 free listing photos</p>
           <h2 class="section-title">Send a listing.<br/>I’ll make <em>the free set.</em></h2>
         </div>
-        <p class="section-sub">Name, email, your brokerage or company, and the listing URL. I make 3 photos and a 3D tour after this comes in.</p>
+        <p class="section-sub">Name, email, phone, your brokerage or company, and the listing URL. I make 3 photos and a 3D tour after this comes in.</p>
       </div>
       <div class="contact-body">
         <div class="pane">
@@ -692,6 +692,10 @@
             <div class="form-group">
               <label class="form-label" for="claim-email">Email</label>
               <input id="claim-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="you@brokerage.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="claim-phone">Phone</label>
+              <input id="claim-phone" name="phone" type="tel" class="form-input" autocomplete="tel" required placeholder="(312) 555-0123" />
             </div>
             <div class="form-group">
               <label class="form-label" for="claim-brokerage">Brokerage or company</label>
@@ -786,6 +790,10 @@
             <input id="popup-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="you@brokerage.com" />
           </div>
           <div class="form-group">
+            <label class="form-label" for="popup-phone">Phone</label>
+            <input id="popup-phone" name="phone" type="tel" class="form-input" autocomplete="tel" required placeholder="(312) 555-0123" />
+          </div>
+          <div class="form-group">
             <label class="form-label" for="popup-brokerage">Brokerage or company</label>
             <input id="popup-brokerage" name="brokerage" type="text" class="form-input" autocomplete="organization" required placeholder="Brokerage or host name" />
           </div>
@@ -856,7 +864,10 @@
       }
 
       var GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/alEN2jCxcJXw4HV12875/webhook-trigger/076693fc-5182-451e-a94d-05766b4fae44';
-      var NOTIFY_URL = 'https://formsubmit.co/ajax/anthonyscollins21@gmail.com';
+      // Web3Forms access key. Public and client-side safe. This is the only copy
+      // of the key on this page; the claim form and the popup both send it as access_key.
+      var WEB3FORMS_KEY = '823c8dca-63fe-4064-9465-bb9369ca81e5';
+      var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
       var OFFER = '3 free listing photos + 3D tour';
       var FORM_ERROR = "I couldn't send that. Check your connection and try again, or email anthonyscollins21@gmail.com.";
 
@@ -926,60 +937,52 @@
           throw err;
         }
       }
-      function emailFields(payload) {
+      function phoneDigits(value) {
+        return String(value || '').replace(/\D/g, '');
+      }
+      function phoneOk(value) {
+        return phoneDigits(value).length >= 10;
+      }
+      function web3formsBody(payload) {
         var formName = payload.form || 'website';
-        var fields = {
-          _subject: 'New HyperImplement lead: ' + formName,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: payload.email || '',
+        return {
+          access_key: WEB3FORMS_KEY,
+          subject: 'New HyperImplement lead: ' + formName,
+          from_name: 'HyperImplement Website',
+          replyto: payload.email || '',
+          botcheck: '',
           name: payload.name || '',
           email: payload.email || '',
+          phone: payload.phone || '',
+          store_url: payload.store_url || '',
+          website: payload.website || '',
+          product_url: payload.product_url || '',
+          listing_url: payload.listing_url || '',
+          company: payload.company || '',
+          brokerage: payload.brokerage || '',
+          service: payload.service || '',
+          message: payload.message || '',
+          note: payload.note || '',
           form: formName,
           page: location.href,
           submitted_at: payload.submitted_at || ''
         };
-        var listed = {
-          phone: payload.phone || '',
-          store_url: payload.store_url || payload.website || '',
-          product_url: payload.product_url || '',
-          listing_url: payload.listing_url || '',
-          service: payload.service || '',
-          message: payload.message || '',
-          note: payload.note || ''
-        };
-        Object.keys(listed).forEach(function (key) {
-          if (listed[key]) fields[key] = String(listed[key]);
-        });
-        Object.keys(payload).forEach(function (key) {
-          if (fields[key] != null) return;
-          var value = payload[key];
-          if (value == null || value === '') return;
-          fields[key] = Array.isArray(value) ? value.join(', ') : String(value);
-        });
-        return fields;
       }
-      async function postEmail(payload) {
-        var res = await fetch(NOTIFY_URL, {
+      async function postWeb3Forms(payload) {
+        var res = await fetch(WEB3FORMS_URL, {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new URLSearchParams(emailFields(payload))
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(web3formsBody(payload))
         });
         var text = await res.text();
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
-        if (data) {
-          var message = String(data.message || '');
-          var success = data.success === true || data.success === 'true';
-          // The first submission emails an activation link and FormSubmit holds
-          // that submission until the address is confirmed.
-          if (success || /activat/i.test(message)) return;
-          throw new Error(message || ('Email notification failed (' + res.status + ')'));
-        }
-        throw new Error('Email notification failed' + (res.ok ? '' : ' (' + res.status + ')'));
+        if (data && data.success === true) return;
+        var message = data && data.message ? String(data.message) : '';
+        throw new Error(message || ('Email notification failed' + (res.ok ? '' : ' (' + res.status + ')')));
       }
       async function postLead(payload) {
-        var results = await Promise.allSettled([postGhl(payload), postEmail(payload)]);
+        var results = await Promise.allSettled([postGhl(payload), postWeb3Forms(payload)]);
         var failed = results.filter(function (result) { return result.status === 'rejected'; });
         if (failed.length === results.length) throw failed[0].reason;
         failed.forEach(function (result) { console.error(result.reason); });
@@ -998,16 +1001,19 @@
         }
         var nameEl = field(claimForm, 'name');
         var emailEl = field(claimForm, 'email');
+        var phoneEl = field(claimForm, 'phone');
         var brokerageEl = field(claimForm, 'brokerage');
         var listingEl = field(claimForm, 'listing_url');
         var noteEl = field(claimForm, 'note');
         var name = nameEl.value.trim();
         var email = emailEl.value.trim();
+        var phone = phoneEl.value.trim();
         var brokerage = brokerageEl.value.trim();
         var listing = listingEl.value.trim();
         var note = noteEl.value.trim();
         if (!name) { showFormError('claim-error', 'Add your name so I know who to send the photos to.'); nameEl.focus(); return; }
         if (!emailOk(email)) { showFormError('claim-error', 'That email does not look complete. Use the one you check.'); emailEl.focus(); return; }
+        if (!phoneOk(phone)) { showFormError('claim-error', 'Add a phone number with at least 10 digits.'); phoneEl.focus(); return; }
         if (!brokerage) { showFormError('claim-error', 'Add your brokerage or company.'); brokerageEl.focus(); return; }
         if (!looksLikeUrl(listing)) { showFormError('claim-error', 'Add the listing URL, like the Zillow or Airbnb link.'); listingEl.focus(); return; }
         var names = splitName(name);
@@ -1016,6 +1022,7 @@
           firstName: names.firstName,
           lastName: names.lastName,
           email: email,
+          phone: phone,
           company: brokerage,
           brokerage: brokerage,
           website: normalizeUrl(listing),
@@ -1056,14 +1063,17 @@
         }
         var nameEl = field(popupForm, 'name');
         var emailEl = field(popupForm, 'email');
+        var phoneEl = field(popupForm, 'phone');
         var brokerageEl = field(popupForm, 'brokerage');
         var listingEl = field(popupForm, 'listing_url');
         var name = nameEl.value.trim();
         var email = emailEl.value.trim();
+        var phone = phoneEl.value.trim();
         var brokerage = brokerageEl.value.trim();
         var listing = listingEl.value.trim();
         if (!name) { showFormError('popup-error', 'Add your name so I know who to send the photos to.'); nameEl.focus(); return; }
         if (!emailOk(email)) { showFormError('popup-error', 'That email does not look complete. Use the one you check.'); emailEl.focus(); return; }
+        if (!phoneOk(phone)) { showFormError('popup-error', 'Add a phone number with at least 10 digits.'); phoneEl.focus(); return; }
         if (!brokerage) { showFormError('popup-error', 'Add your brokerage or company.'); brokerageEl.focus(); return; }
         if (!looksLikeUrl(listing)) { showFormError('popup-error', 'Add the listing URL, like the Zillow or Airbnb link.'); listingEl.focus(); return; }
         var names = splitName(name);
@@ -1072,6 +1082,7 @@
           firstName: names.firstName,
           lastName: names.lastName,
           email: email,
+          phone: phone,
           company: brokerage,
           brokerage: brokerage,
           website: normalizeUrl(listing),

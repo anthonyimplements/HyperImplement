@@ -2444,7 +2444,7 @@
         </div>
         <div>
           <p style="font-size:16px;color:var(--text-sec);line-height:1.75;font-weight:300;">
-            Name, email, and the store URL. A product link helps us start from the right item. We make the photos after you send this &mdash; the same offer as the email.
+            Name, email, phone, and the store URL. A product link helps us start from the right item. We make the photos after you send this &mdash; the same offer as the email.
           </p>
         </div>
       </div>
@@ -2466,6 +2466,10 @@
             <div class="form-group">
               <label class="form-label" for="claim-email">Email</label>
               <input id="claim-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="you@yourstore.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="claim-phone">Phone</label>
+              <input id="claim-phone" name="phone" type="tel" class="form-input" autocomplete="tel" required placeholder="(312) 555-0123" />
             </div>
             <div class="form-group">
               <label class="form-label" for="claim-store">Store or brand URL</label>
@@ -2507,6 +2511,10 @@
               <div class="form-group">
                 <label class="form-label" for="contact-email">Email</label>
                 <input id="contact-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="you@yourstore.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-phone">Phone</label>
+                <input id="contact-phone" name="phone" type="tel" class="form-input" autocomplete="tel" required placeholder="(312) 555-0123" />
               </div>
               <div class="form-group">
                 <label class="form-label" for="contact-store">Store or brand URL <span style="color:var(--text-muted);font-size:10px;text-transform:none;letter-spacing:0;">(optional)</span></label>
@@ -2800,10 +2808,13 @@
     }
 
     // Leads go to the existing GoHighLevel inbound webhook and, in parallel, to
-    // an email notification. Success if either accepts the submission. Honeypot
+    // Web3Forms (email). Success if either accepts the submission. Honeypot
     // hits are dropped and not tracked.
     const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/alEN2jCxcJXw4HV12875/webhook-trigger/076693fc-5182-451e-a94d-05766b4fae44';
-    const NOTIFY_URL = 'https://formsubmit.co/ajax/anthonyscollins21@gmail.com';
+    // Web3Forms access key. Public and client-side safe. This is the only copy
+    // of the key on this page; both lead forms send it as access_key.
+    const WEB3FORMS_KEY = '823c8dca-63fe-4064-9465-bb9369ca81e5';
+    const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
     const FORM_ERROR = "We couldn't send that. Check your connection and try again, or email anthonyscollins21@gmail.com.";
 
     function track(gaName, gaParams, pixelName, pixelParams) {
@@ -2898,60 +2909,52 @@
         throw err;
       }
     }
-    function emailFields(payload) {
+    function phoneDigits(value) {
+      return String(value || '').replace(/\D/g, '');
+    }
+    function phoneOk(value) {
+      return phoneDigits(value).length >= 10;
+    }
+    function web3formsBody(payload) {
       const formName = payload.form || 'website';
-      const fields = {
-        _subject: 'New HyperImplement lead: ' + formName,
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: payload.email || '',
+      return {
+        access_key: WEB3FORMS_KEY,
+        subject: 'New HyperImplement lead: ' + formName,
+        from_name: 'HyperImplement Website',
+        replyto: payload.email || '',
+        botcheck: '',
         name: payload.name || '',
         email: payload.email || '',
+        phone: payload.phone || '',
+        store_url: payload.store_url || '',
+        website: payload.website || '',
+        product_url: payload.product_url || '',
+        listing_url: payload.listing_url || '',
+        company: payload.company || '',
+        brokerage: payload.brokerage || '',
+        service: payload.service || '',
+        message: payload.message || '',
+        note: payload.note || '',
         form: formName,
         page: location.href,
         submitted_at: payload.submitted_at || ''
       };
-      const listed = {
-        phone: payload.phone || '',
-        store_url: payload.store_url || payload.website || '',
-        product_url: payload.product_url || '',
-        listing_url: payload.listing_url || '',
-        service: payload.service || '',
-        message: payload.message || '',
-        note: payload.note || ''
-      };
-      Object.keys(listed).forEach(function (key) {
-        if (listed[key]) fields[key] = String(listed[key]);
-      });
-      Object.keys(payload).forEach(function (key) {
-        if (fields[key] != null) return;
-        const value = payload[key];
-        if (value == null || value === '') return;
-        fields[key] = Array.isArray(value) ? value.join(', ') : String(value);
-      });
-      return fields;
     }
-    async function postEmail(payload) {
-      const res = await fetch(NOTIFY_URL, {
+    async function postWeb3Forms(payload) {
+      const res = await fetch(WEB3FORMS_URL, {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new URLSearchParams(emailFields(payload))
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(web3formsBody(payload))
       });
       const text = await res.text();
       let data = null;
       try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
-      if (data) {
-        const message = String(data.message || '');
-        const success = data.success === true || data.success === 'true';
-        // The first submission emails an activation link and FormSubmit holds
-        // that submission until the address is confirmed.
-        if (success || /activat/i.test(message)) return;
-        throw new Error(message || ('Email notification failed (' + res.status + ')'));
-      }
-      throw new Error('Email notification failed' + (res.ok ? '' : ' (' + res.status + ')'));
+      if (data && data.success === true) return;
+      const message = data && data.message ? String(data.message) : '';
+      throw new Error(message || ('Email notification failed' + (res.ok ? '' : ' (' + res.status + ')')));
     }
     async function postLead(payload) {
-      const results = await Promise.allSettled([postGhl(payload), postEmail(payload)]);
+      const results = await Promise.allSettled([postGhl(payload), postWeb3Forms(payload)]);
       const failed = results.filter(function (result) { return result.status === 'rejected'; });
       if (failed.length === results.length) throw failed[0].reason;
       failed.forEach(function (result) { console.error(result.reason); });
@@ -2982,16 +2985,19 @@
       }
       const nameEl = field(form, 'name');
       const emailEl = field(form, 'email');
+      const phoneEl = field(form, 'phone');
       const storeEl = field(form, 'store_url');
       const productEl = field(form, 'product_url');
       const noteEl = field(form, 'note');
       const name = nameEl.value.trim();
       const email = emailEl.value.trim();
+      const phone = phoneEl.value.trim();
       const store = storeEl.value.trim();
       const product = productEl.value.trim();
       const note = noteEl.value.trim();
       if (!name) { showFormError('claim-error', 'Add your name so we know who the photos are for.'); nameEl.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFormError('claim-error', 'That email does not look complete. Use the one you check.'); emailEl.focus(); return; }
+      if (!phoneOk(phone)) { showFormError('claim-error', 'Add a phone number with at least 10 digits.'); phoneEl.focus(); return; }
       if (!looksLikeUrl(store)) { showFormError('claim-error', 'Add the store or brand URL, like yourstore.com.'); storeEl.focus(); return; }
       if (product && !looksLikeUrl(product)) { showFormError('claim-error', 'The product link needs a full address, like yourstore.com/products/item.'); productEl.focus(); return; }
       const names = splitName(name);
@@ -3000,6 +3006,7 @@
         firstName: names.firstName,
         lastName: names.lastName,
         email: email,
+        phone: phone,
         website: normalizeUrl(store),
         store_url: normalizeUrl(store),
         product_url: product ? normalizeUrl(product) : '',
@@ -3035,16 +3042,19 @@
       }
       const nameEl = field(form, 'name');
       const emailEl = field(form, 'email');
+      const phoneEl = field(form, 'phone');
       const storeEl = field(form, 'store_url');
       const serviceEl = field(form, 'service');
       const messageEl = field(form, 'message');
       const name = nameEl.value.trim();
       const email = emailEl.value.trim();
+      const phone = phoneEl.value.trim();
       const store = storeEl.value.trim();
       const service = serviceEl.value;
       const message = messageEl.value.trim();
       if (!name) { showFormError('contact-error', 'Add your name.'); nameEl.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFormError('contact-error', 'That email does not look complete.'); emailEl.focus(); return; }
+      if (!phoneOk(phone)) { showFormError('contact-error', 'Add a phone number with at least 10 digits.'); phoneEl.focus(); return; }
       if (store && !looksLikeUrl(store)) { showFormError('contact-error', 'The store URL needs a full address, like yourstore.com.'); storeEl.focus(); return; }
       const names = splitName(name);
       const payload = {
@@ -3052,6 +3062,7 @@
         firstName: names.firstName,
         lastName: names.lastName,
         email: email,
+        phone: phone,
         website: store ? normalizeUrl(store) : '',
         store_url: store ? normalizeUrl(store) : '',
         service: service,
