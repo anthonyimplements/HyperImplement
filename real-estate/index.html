@@ -856,8 +856,9 @@
       }
 
       var GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/alEN2jCxcJXw4HV12875/webhook-trigger/076693fc-5182-451e-a94d-05766b4fae44';
+      var NOTIFY_URL = 'https://formsubmit.co/ajax/anthonyscollins21@gmail.com';
       var OFFER = '3 free listing photos + 3D tour';
-      var FORM_ERROR = "I couldn't send that. Nothing was saved. Check your connection and try again, or email anthonyscollins21@gmail.com.";
+      var FORM_ERROR = "I couldn't send that. Check your connection and try again, or email anthonyscollins21@gmail.com.";
 
       function track(gaName, gaParams, pixelName, pixelParams) {
         try { if (typeof window.gtag === 'function') window.gtag('event', gaName, gaParams || {}); } catch (err) {}
@@ -907,7 +908,7 @@
           if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
         }
       }
-      async function postLead(payload) {
+      async function postGhl(payload) {
         var res = await fetch(GHL_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -924,6 +925,64 @@
           if (err instanceof SyntaxError) return;
           throw err;
         }
+      }
+      function emailFields(payload) {
+        var formName = payload.form || 'website';
+        var fields = {
+          _subject: 'New HyperImplement lead: ' + formName,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: payload.email || '',
+          name: payload.name || '',
+          email: payload.email || '',
+          form: formName,
+          page: location.href,
+          submitted_at: payload.submitted_at || ''
+        };
+        var listed = {
+          phone: payload.phone || '',
+          store_url: payload.store_url || payload.website || '',
+          product_url: payload.product_url || '',
+          listing_url: payload.listing_url || '',
+          service: payload.service || '',
+          message: payload.message || '',
+          note: payload.note || ''
+        };
+        Object.keys(listed).forEach(function (key) {
+          if (listed[key]) fields[key] = String(listed[key]);
+        });
+        Object.keys(payload).forEach(function (key) {
+          if (fields[key] != null) return;
+          var value = payload[key];
+          if (value == null || value === '') return;
+          fields[key] = Array.isArray(value) ? value.join(', ') : String(value);
+        });
+        return fields;
+      }
+      async function postEmail(payload) {
+        var res = await fetch(NOTIFY_URL, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new URLSearchParams(emailFields(payload))
+        });
+        var text = await res.text();
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
+        if (data) {
+          var message = String(data.message || '');
+          var success = data.success === true || data.success === 'true';
+          // The first submission emails an activation link and FormSubmit holds
+          // that submission until the address is confirmed.
+          if (success || /activat/i.test(message)) return;
+          throw new Error(message || ('Email notification failed (' + res.status + ')'));
+        }
+        throw new Error('Email notification failed' + (res.ok ? '' : ' (' + res.status + ')'));
+      }
+      async function postLead(payload) {
+        var results = await Promise.allSettled([postGhl(payload), postEmail(payload)]);
+        var failed = results.filter(function (result) { return result.status === 'rejected'; });
+        if (failed.length === results.length) throw failed[0].reason;
+        failed.forEach(function (result) { console.error(result.reason); });
       }
       function emailOk(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
 
@@ -978,6 +1037,7 @@
           markPopupSeen();
           closePopup();
         } catch (err) {
+          console.error(err);
           setSending(btn, false);
           showFormError('claim-error', FORM_ERROR);
         }
@@ -1031,6 +1091,7 @@
           document.getElementById('popup-success').style.display = 'block';
           markPopupSeen();
         } catch (err) {
+          console.error(err);
           setSending(btn, false);
           showFormError('popup-error', FORM_ERROR);
         }
