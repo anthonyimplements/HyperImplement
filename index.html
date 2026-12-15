@@ -2799,10 +2799,12 @@
       updateArrows();
     }
 
-    // Leads → existing GoHighLevel inbound webhook. Success only after a real 2xx
-    // response whose body is not an error. Honeypot hits are dropped and not tracked.
+    // Leads go to the existing GoHighLevel inbound webhook and, in parallel, to
+    // an email notification. Success if either accepts the submission. Honeypot
+    // hits are dropped and not tracked.
     const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/alEN2jCxcJXw4HV12875/webhook-trigger/076693fc-5182-451e-a94d-05766b4fae44';
-    const FORM_ERROR = "We couldn't send that. Nothing was saved. Check your connection and try again, or email anthonyscollins21@gmail.com.";
+    const NOTIFY_URL = 'https://formsubmit.co/ajax/anthonyscollins21@gmail.com';
+    const FORM_ERROR = "We couldn't send that. Check your connection and try again, or email anthonyscollins21@gmail.com.";
 
     function track(gaName, gaParams, pixelName, pixelParams) {
       try { if (typeof window.gtag === 'function') window.gtag('event', gaName, gaParams || {}); } catch (err) {}
@@ -2878,7 +2880,7 @@
       el.classList.remove('show');
       el.textContent = '';
     }
-    async function postLead(payload) {
+    async function postGhl(payload) {
       const res = await fetch(GHL_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -2895,6 +2897,64 @@
         if (err instanceof SyntaxError) return;
         throw err;
       }
+    }
+    function emailFields(payload) {
+      const formName = payload.form || 'website';
+      const fields = {
+        _subject: 'New HyperImplement lead: ' + formName,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: payload.email || '',
+        name: payload.name || '',
+        email: payload.email || '',
+        form: formName,
+        page: location.href,
+        submitted_at: payload.submitted_at || ''
+      };
+      const listed = {
+        phone: payload.phone || '',
+        store_url: payload.store_url || payload.website || '',
+        product_url: payload.product_url || '',
+        listing_url: payload.listing_url || '',
+        service: payload.service || '',
+        message: payload.message || '',
+        note: payload.note || ''
+      };
+      Object.keys(listed).forEach(function (key) {
+        if (listed[key]) fields[key] = String(listed[key]);
+      });
+      Object.keys(payload).forEach(function (key) {
+        if (fields[key] != null) return;
+        const value = payload[key];
+        if (value == null || value === '') return;
+        fields[key] = Array.isArray(value) ? value.join(', ') : String(value);
+      });
+      return fields;
+    }
+    async function postEmail(payload) {
+      const res = await fetch(NOTIFY_URL, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams(emailFields(payload))
+      });
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
+      if (data) {
+        const message = String(data.message || '');
+        const success = data.success === true || data.success === 'true';
+        // The first submission emails an activation link and FormSubmit holds
+        // that submission until the address is confirmed.
+        if (success || /activat/i.test(message)) return;
+        throw new Error(message || ('Email notification failed (' + res.status + ')'));
+      }
+      throw new Error('Email notification failed' + (res.ok ? '' : ' (' + res.status + ')'));
+    }
+    async function postLead(payload) {
+      const results = await Promise.allSettled([postGhl(payload), postEmail(payload)]);
+      const failed = results.filter(function (result) { return result.status === 'rejected'; });
+      if (failed.length === results.length) throw failed[0].reason;
+      failed.forEach(function (result) { console.error(result.reason); });
     }
     function field(form, name) {
       return form.elements.namedItem(name);
@@ -2957,6 +3017,7 @@
         form.style.display = 'none';
         document.getElementById('claim-success').style.display = 'block';
       } catch (err) {
+        console.error(err);
         setSending(btn, false);
         showFormError('claim-error', FORM_ERROR);
       }
@@ -3007,6 +3068,7 @@
         form.style.display = 'none';
         document.getElementById('contact-success').style.display = 'block';
       } catch (err) {
+        console.error(err);
         setSending(btn, false);
         showFormError('contact-error', FORM_ERROR);
       }
