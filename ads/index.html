@@ -124,7 +124,6 @@
               mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
     .wall-col { display: flex; flex-direction: column; gap: 14px; animation: drift-up 46s linear infinite; will-change: transform; }
     .wall-col.down { animation-name: drift-down; animation-duration: 54s; margin-top: -120px; }
-    .wall:hover .wall-col { animation-play-state: paused; }
     @keyframes drift-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
     @keyframes drift-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
     .tile { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid rgba(255,255,255,.12);
@@ -168,7 +167,6 @@
       background: rgba(20,20,20,.8); color: var(--text); font-size: 26px; line-height: 1; cursor: pointer; transition: transform .3s var(--spring); }
     .player-close:hover { transform: rotate(90deg); } .player-close:active { transform: scale(.92); }
     .player-close:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
-    .marquee:hover .mq-row, .marquee:focus-within .mq-row { animation-play-state: paused; }
     @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     .mq-row .tile { height: 300px; }
