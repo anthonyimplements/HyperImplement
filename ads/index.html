@@ -413,7 +413,7 @@
     <div class="mq-row rev" id="mq2"></div>
     <div class="mq-row slow" id="mq3"></div>
   </div>
-  <p class="wrap mq-hint muted">Tap any ad to watch it with sound. <span id="ad-count">38</span> ads and counting.</p>
+  <p class="wrap mq-hint muted">Just a few of the ads we've made. Tap any one to watch it with sound.</p>
 </section>
 
 <section class="band">
@@ -667,7 +667,6 @@
       const row = document.getElementById(id); if (!row) return;
       [...ROWS[ri], ...ROWS[ri]].forEach((k, i) => row.appendChild(tile(k, { hidden: i >= ROWS[ri].length })));
     });
-    const c = document.getElementById('ad-count'); if (c) c.textContent = Object.keys(ADS).length;
   })();
 
   // Click any ad: watch the full version with sound.
