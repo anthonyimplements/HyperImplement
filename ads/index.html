@@ -129,7 +129,17 @@
     @keyframes drift-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
     .tile { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid rgba(255,255,255,.12);
       box-shadow: 0 30px 60px -30px rgba(0,0,0,.95), 0 12px 36px -20px rgba(249,91,61,.35); flex: 0 0 auto; }
-    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    button.tile { padding: 0; font: inherit; color: inherit; cursor: pointer; transition: transform .45s var(--spring), border-color .25s ease; }
+    button.tile:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(249,91,61,.6); }
+    button.tile:active { transform: scale(.98); }
+    button.tile:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .tile .play { position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; z-index: 3;
+      background: rgba(249,91,61,.92); box-shadow: 0 10px 30px -6px rgba(249,91,61,.7); opacity: 0; transform: scale(.7);
+      transition: opacity .25s ease, transform .4s var(--spring); }
+    .tile .play::after { content: ""; position: absolute; left: 21px; top: 17px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+    button.tile:hover .play, button.tile:focus-visible .play { opacity: 1; transform: scale(1); }
+    .tile .pick { position: absolute; top: 10px; left: 10px; z-index: 2; font-family: var(--mono); font-size: 10.5px; padding: 4px 9px; border-radius: 999px; background: var(--accent); color: #fff; }
     .tile .tag { position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: 10.5px; padding: 4px 9px; border-radius: 999px;
       background: rgba(13,13,13,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); }
     .r916 { aspect-ratio: 9/16; } .r11 { aspect-ratio: 1/1; } .r169 { aspect-ratio: 16/9; } .r43 { aspect-ratio: 4/3; }
@@ -139,7 +149,25 @@
       -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
               mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
     .mq-row { display: flex; gap: 16px; width: max-content; animation: slide-left 70s linear infinite; will-change: transform; }
-    .mq-row.rev { animation-name: slide-right; animation-duration: 80s; }
+    .mq-row.rev { animation-name: slide-right; animation-duration: 90s; }
+    .mq-row.slow { animation-duration: 110s; }
+    .mq-hint { margin-top: var(--s3); font-size: 15px; }
+    .player { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; }
+    .player::backdrop { background: rgba(5,5,5,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .player[open] { display: grid; place-items: center; }
+    .player-box { display: grid; gap: 14px; justify-items: center; padding: 64px 16px 24px; max-height: 100vh; animation: pop .45s var(--spring); }
+    @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+    .player video { max-height: calc(100vh - 170px); max-width: min(92vw, 1100px); border-radius: 18px; background: #000;
+      box-shadow: 0 40px 100px -30px rgba(0,0,0,.95), 0 20px 60px -30px rgba(249,91,61,.5); }
+    .player-bar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+    .player-title { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .player-bar .btn { padding: 12px 20px; font-size: 13px; }
+    .player video:focus { outline: none; }
+    .tile .tag { white-space: nowrap; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; }
+    .player-close { position: fixed; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(20,20,20,.8); color: var(--text); font-size: 26px; line-height: 1; cursor: pointer; transition: transform .3s var(--spring); }
+    .player-close:hover { transform: rotate(90deg); } .player-close:active { transform: scale(.92); }
+    .player-close:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
     .marquee:hover .mq-row, .marquee:focus-within .mq-row { animation-play-state: paused; }
     @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
@@ -309,7 +337,8 @@
       .hero-grid, .moat, .claim, .plans { grid-template-columns: 1fr; }
       .phones { height: 430px; margin-top: var(--s3); }
       .wall { height: 440px; margin-top: var(--s2); }
-      .mq-row .tile { height: 200px; }
+      .mq-row .tile { height: 190px; }
+      .tile .play { opacity: .9; transform: scale(.8); }
       .phone { width: 170px; } .phone.p2 { width: 186px; }
       .phone.p1 { left: 0; } .phone.p2 { left: 50%; transform: translateX(-50%); } .phone.p3 { left: auto; right: 0; }
       .pain-grid, .steps { grid-template-columns: 1fr; }
@@ -375,16 +404,18 @@
     <div class="rail-head">
       <div>
         <p class="eyebrow rv">The work</p>
-        <h2 class="rv d1">Ads we made for real businesses.</h2>
+        <h2 class="rv d1">Ads we've made. Tap one to watch.</h2>
       </div>
-      <p class="muted rv d2" style="max-width:380px;">Restaurants, furniture, golf carts, barbershops, events. Every shape your ads run in.</p>
+      <p class="muted rv d2" style="max-width:380px;">Restaurants, golf carts, barbershops, holiday lighting, festivals, product brands. Claymation, 3D, cinematic and song ads, in every shape your ads run in.</p>
     </div>
     <div class="formats rv d2"><span><b>9:16</b> Reels &amp; Stories</span><span><b>1:1</b> Feed</span><span><b>16:9</b> YouTube &amp; web</span><span><b>Video + static</b></span></div>
   </div>
   <div class="marquee" id="marquee" aria-label="Moving wall of video ads we made">
     <div class="mq-row" id="mq1"></div>
     <div class="mq-row rev" id="mq2"></div>
+    <div class="mq-row slow" id="mq3"></div>
   </div>
+  <p class="wrap mq-hint muted">Tap any ad to watch it with sound. <span id="ad-count">38</span> ads and counting.</p>
 </section>
 
 <section class="band">
@@ -473,7 +504,7 @@
     <div class="faq">
       <details><summary>What do I need to send you?</summary><p>One or two photos of your product, food or shop, plus your logo if you have it. Phone photos are fine — that's the point.</p></details>
       <details><summary>Which plan should I pick?</summary><p>Starter if you want to test us with one batch. Ad Engine if you run ads every month: you get 4× the ads for 3× the price, and they never go stale.</p></details>
-      <details><summary>Can I cancel the Ad Engine?</summary><p>Yes. It's month to month with no contract. Email us before your next billing date and it stops.</p></details>
+      <details><summary>Can I cancel the Ad Engine?</summary><p>Yes. It's month to month with no contract. Cancel anytime in your <a href="https://billing.stripe.com/p/login/6oU9AU3kbgUC8npfbzfrW00" style="color:var(--accent-soft)">billing portal</a> and it stops at the end of the month you paid for.</p></details>
       <details><summary>Can I get a free sample first?</summary><p>Yes. Fill in the form below and we'll make one ad from your real product, free. No card, no call.</p></details>
       <details><summary>Will it look like AI slop?</summary><p>No. We lock your real logo and product in 3D first, then use AI for the scene. Nothing morphs.</p></details>
       <details><summary>What if I want the monthly plan later?</summary><p>Upgrade within 14 days of your Starter Pack and the $497 you paid comes off your first month. Your thank-you page has the link.</p></details>
@@ -528,10 +559,21 @@
   </div>
 </section>
 
+<dialog class="player" id="player" aria-label="Watch ad">
+  <div class="player-box">
+    <video controls playsinline></video>
+    <div class="player-bar">
+      <span class="player-title"></span>
+      <a class="btn btn-primary player-cta" href="#pricing">Get ads like this <span class="arr">→</span></a>
+    </div>
+  </div>
+  <button class="player-close" type="button" aria-label="Close">×</button>
+</dialog>
+
 <footer>
   <div class="wrap">
     <span>© HyperImplement · Chicago, IL</span>
-    <span><a href="https://hyperimplement.com/">hyperimplement.com</a> · <a href="https://instagram.com/anthonyimplements">@anthonyimplements</a></span>
+    <span><a href="https://hyperimplement.com/">hyperimplement.com</a> · <a href="https://instagram.com/anthonyimplements">@anthonyimplements</a> · <a href="https://billing.stripe.com/p/login/6oU9AU3kbgUC8npfbzfrW00">Manage billing</a></span>
   </div>
 </footer>
 
@@ -550,48 +592,103 @@
   // Stripe Payment Link for the Ad Engine, $1,497/month subscription → /ads/thanks/?plan=engine&session_id=…
   const ENGINE_CHECKOUT_URL = 'https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01';
 
-  // Every ad on the wall: real work from /work, shown at its real shape.
-  const ADS = [
-    ['prev-sho-1', 'sho-1', 'r916', 'Restaurant'],
-    ['prev-golf-4', 'golf-4', 'r169', 'Golf carts'],
-    ['prev-lincoln-2', 'lincoln-2', 'r11', 'Furniture'],
-    ['prev-coke-viral', 'coke-viral', 'r43', 'Movie-style ad'],
-    ['prev-artist-3', 'artist-3', 'r916', 'Barbershop'],
-    ['prev-gracie-5', 'gracie-5', 'r169', 'Furniture'],
-    ['prev-sho-july-1', 'sho-july-1', 'r11', 'Restaurant'],
-    ['prev-lincoln-7', 'lincoln-7', 'r916', 'Furniture'],
-    ['prev-golf-5', 'golf-5', 'r169', 'Golf carts'],
-    ['bear/bear-1', 'bear/bear-1', 'r11', 'Event mascot'],
-    ['prev-sho-july-2', 'sho-july-2', 'r916', 'Restaurant'],
-    ['prev-artist-2', 'artist-2', 'r169', 'Barbershop'],
-    ['prev-lincoln-11', 'lincoln-11', 'r11', 'Furniture'],
-    ['prev-eva-2', 'eva-2', 'r169', 'Furniture'],
-    ['prev-lincoln-8', 'lincoln-8', 'r169', 'Furniture'],
-    ['prev-gracie-2', 'gracie-2', 'r169', 'Furniture']
+  // Every ad we show. [id, preview loop, poster, full video, shape, label, top-pick rank or 0]
+  // Old site clips live in ../work/, new ones in ../work/ads/. Rank = my best-to-worst pick (1 = best).
+  const W = '../work/', A = '../work/ads/';
+  const ad = (id, prev, poster, full, ratio, label, rank) => ({ id, prev, poster, full, ratio, label, rank });
+  const N = (slug, ratio, label, rank = 0) => ad(slug, A + slug + '-prev.mp4', A + slug + '.jpg', A + slug + '.mp4', ratio, label, rank);
+  const O = (slug, ratio, label, rank = 0) => ad(slug, W + 'prev-' + slug + '.mp4', W + slug + '.jpg', W + slug + '.mp4', ratio, label, rank);
+  const ADS = {
+    coke: O('coke-viral', 'r43', 'Movie-style ad · 5M views', 1),
+    boteroCarpet: N('botero-carpet', 'r916', 'Golf carts · red carpet', 2),
+    lgHoliday: N('lg-holiday', 'r916', 'Apparel · claymation story', 3),
+    peakElf: N('peak-elf', 'r169', 'Holiday lighting · animated', 4),
+    neuro: N('neuro-sloth', 'r916', 'Gum brand · song ad (spec)', 5),
+    vfxRig: N('vfx-rig', 'r916', 'Film-set VFX', 6),
+    lgHill: N('lg-overthehill', 'r916', 'Apparel · country song ad', 7),
+    bearFlame: N('bear-flame', 'r169', 'Festival mascot', 8),
+    sho1: O('sho-1', 'r916', 'Restaurant · cinematic', 9),
+    chichiPack: N('chichi-pack', 'r916', 'Snack brand · product', 10),
+    lgMike: N('lg-mikewaslate', 'r916', 'Apparel · claymation', 11),
+    artistCut: N('artist-cut', 'r11', 'Barbershop · in the chair', 12),
+    vfxHouse: N('vfx-house', 'r916', 'Film-set VFX'),
+    boteroDetail: N('botero-detail', 'r916', 'Golf carts · product detail'),
+    boteroAvatar: N('botero-avatar', 'r916', 'Golf carts · 3D character'),
+    perfume: N('perfume', 'r916', 'Fragrance · product'),
+    peakWindow: N('peak-window', 'r169', 'Holiday lighting · story'),
+    peakTalk: N('peak-talk', 'r916', 'Holiday lighting · spokesperson'),
+    relHost: N('relentless-host', 'r916', 'Barbershop · cartoon host'),
+    relTour: N('relentless-tour', 'r169', 'Barbershop · shop tour'),
+    artistChairs: N('artist-chairs', 'r916', 'Barbershop · brand reveal'),
+    bearDance: N('bear-dance', 'r169', 'Festival mascot'),
+    bearDream: N('bear-dream', 'r169', 'Festival · sponsor ad'),
+    bearBaklava: N('bear-baklava', 'r11', 'Festival · sponsor ad'),
+    bearSalad: N('bear-salad', 'r11', 'Festival mascot'),
+    chichiOats: N('chichi-oats', 'r916', 'Snack brand · UGC style'),
+    golf4: O('golf-4', 'r169', 'Golf carts · cinematic'),
+    golf5: O('golf-5', 'r169', 'Golf carts · impossible scene'),
+    artist2: O('artist-2', 'r169', 'Barbershop · brand ad'),
+    artist3: O('artist-3', 'r916', 'Barbershop · vertical'),
+    shoJuly1: O('sho-july-1', 'r11', 'Restaurant · monthly refresh'),
+    shoJuly2: O('sho-july-2', 'r916', 'Restaurant · monthly refresh'),
+    lincoln2: O('lincoln-2', 'r11', 'Furniture · lifestyle'),
+    lincoln7: O('lincoln-7', 'r916', 'Furniture · vertical'),
+    lincoln8: O('lincoln-8', 'r169', 'Furniture · lifestyle'),
+    lincoln11: O('lincoln-11', 'r11', 'Furniture · product'),
+    gracie5: O('gracie-5', 'r169', 'Furniture · lifestyle'),
+    eva2: O('eva-2', 'r169', 'Furniture · lifestyle')
+  };
+  // Three rows. Top picks lead each row; the rest are mixed so the same client never sits side by side.
+  const ROWS = [
+    ['coke', 'lgHoliday', 'vfxRig', 'chichiPack', 'artistCut', 'boteroDetail', 'lincoln8', 'peakTalk', 'bearDream', 'shoJuly2', 'perfume', 'gracie5', 'relHost'],
+    ['boteroCarpet', 'peakElf', 'lgHill', 'sho1', 'bearBaklava', 'vfxHouse', 'artist2', 'lincoln7', 'golf5', 'chichiOats', 'shoJuly1', 'eva2'],
+    ['neuro', 'bearFlame', 'lgMike', 'golf4', 'relTour', 'artist3', 'lincoln11', 'peakWindow', 'boteroAvatar', 'bearSalad', 'lincoln2', 'bearDance', 'artistChairs']
   ];
-  const tile = ([v, poster, ratio, tag], tagOn) => {
-    const d = document.createElement('div'); d.className = 'tile ' + ratio;
-    d.innerHTML = '<video data-src="../work/' + v + '.mp4" poster="../work/' + poster + '.jpg" muted loop playsinline preload="none"></video>' + (tagOn ? '<span class="tag">' + tag + '</span>' : '');
+  const HERO = [['boteroCarpet', 'lgHoliday', 'sho1', 'vfxRig', 'chichiPack', 'artistCut'], ['neuro', 'coke', 'lgHill', 'bearBaklava', 'peakTalk', 'lincoln11']];
+
+  const tile = (key, opts = {}) => {
+    const a = ADS[key];
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'tile ' + a.ratio; d.dataset.ad = key;
+    d.setAttribute('aria-label', 'Play ad: ' + a.label);
+    if (opts.hidden) { d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); }
+    d.innerHTML = '<video data-src="' + a.prev + '" poster="' + a.poster + '" muted loop playsinline preload="none"></video>' +
+      (a.rank && a.rank <= 6 ? '<span class="pick">Top pick</span>' : '') +
+      '<span class="tag">' + a.label + '</span><span class="play" aria-hidden="true"></span>';
     return d;
   };
-  // Hero wall: tall + square ads in two columns, duplicated once for a seamless loop.
   (function () {
     const wall = document.getElementById('wall'); if (!wall) return;
-    const pick = ADS.filter(a => a[2] !== 'r169');
-    const cols = [pick.filter((_, i) => i % 2 === 0), pick.filter((_, i) => i % 2 === 1)];
-    cols.forEach((list, ci) => {
+    HERO.forEach((list, ci) => {
       const col = document.createElement('div'); col.className = 'wall-col' + (ci ? ' down' : '');
-      [...list, ...list].forEach(a => col.appendChild(tile(a, true)));
+      [...list, ...list].forEach((k, i) => col.appendChild(tile(k, { hidden: i >= list.length })));
       wall.appendChild(col);
     });
   })();
-  // Work marquee: every ad, two rows moving opposite ways.
   (function () {
-    const rows = [document.getElementById('mq1'), document.getElementById('mq2')]; if (!rows[0]) return;
-    const half = [ADS.filter((_, i) => i % 2 === 0), ADS.filter((_, i) => i % 2 === 1)];
-    rows.forEach((row, ri) => [...half[ri], ...half[ri]].forEach((a, i) => {
-      const t = tile(a, true); if (i >= half[ri].length) t.setAttribute('aria-hidden', 'true'); row.appendChild(t);
-    }));
+    ['mq1', 'mq2', 'mq3'].forEach((id, ri) => {
+      const row = document.getElementById(id); if (!row) return;
+      [...ROWS[ri], ...ROWS[ri]].forEach((k, i) => row.appendChild(tile(k, { hidden: i >= ROWS[ri].length })));
+    });
+    const c = document.getElementById('ad-count'); if (c) c.textContent = Object.keys(ADS).length;
+  })();
+
+  // Click any ad: watch the full version with sound.
+  (function () {
+    const dlg = document.getElementById('player'); if (!dlg) return;
+    const v = dlg.querySelector('video'), t = dlg.querySelector('.player-title');
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-ad]'); if (!b) return;
+      const a = ADS[b.dataset.ad];
+      v.className = a.ratio; v.poster = a.poster; v.src = a.full; v.muted = false;
+      t.textContent = a.label;
+      dlg.showModal(); v.play().catch(() => {});
+      track('view_item', { item_name: a.label }, 'ViewContent', { content_name: a.label, content_type: 'ad_example' });
+    });
+    const close = () => { v.pause(); v.removeAttribute('src'); v.load(); if (dlg.open) dlg.close(); };
+    dlg.querySelector('.player-close').addEventListener('click', close);
+    dlg.querySelector('.player-cta').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', () => { v.pause(); });
   })();
   // ---------------------------------------------------------------------------
 
