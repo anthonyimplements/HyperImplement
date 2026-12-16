@@ -118,6 +118,38 @@
     .hero .fine { margin-top: var(--s2); font-family: var(--mono); font-size: 13px; color: var(--muted); }
     .hero .fine b { color: var(--accent-soft); font-weight: 500; }
 
+    /* hero ad wall: two columns of real ads drifting in opposite directions */
+    .wall { position: relative; height: 620px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+              mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+    .wall-col { display: flex; flex-direction: column; gap: 14px; animation: drift-up 46s linear infinite; will-change: transform; }
+    .wall-col.down { animation-name: drift-down; animation-duration: 54s; margin-top: -120px; }
+    .wall:hover .wall-col { animation-play-state: paused; }
+    @keyframes drift-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    @keyframes drift-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+    .tile { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.95), 0 12px 36px -20px rgba(249,91,61,.35); flex: 0 0 auto; }
+    .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile .tag { position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: 10.5px; padding: 4px 9px; border-radius: 999px;
+      background: rgba(13,13,13,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); }
+    .r916 { aspect-ratio: 9/16; } .r11 { aspect-ratio: 1/1; } .r169 { aspect-ratio: 16/9; } .r43 { aspect-ratio: 4/3; }
+
+    /* full-bleed marquee of every ad at its real shape */
+    .marquee { margin-top: var(--s5); display: grid; gap: 16px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+              mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+    .mq-row { display: flex; gap: 16px; width: max-content; animation: slide-left 70s linear infinite; will-change: transform; }
+    .mq-row.rev { animation-name: slide-right; animation-duration: 80s; }
+    .marquee:hover .mq-row, .marquee:focus-within .mq-row { animation-play-state: paused; }
+    @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .mq-row .tile { height: 300px; }
+    .mq-row .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), transparent 40%); pointer-events: none; }
+    .mq-row .tile .tag { z-index: 2; }
+    .formats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s3); }
+    .formats span { font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .formats b { color: var(--text); font-weight: 500; }
+
     .phones { position: relative; height: 560px; }
     .phone {
       position: absolute; width: 230px; aspect-ratio: 9/16; border-radius: 30px; overflow: hidden; background: #000;
@@ -200,6 +232,21 @@
     .plan.main li::before { box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 9px var(--accent); }
     .plan .credit { font-size: 14px; color: var(--accent-soft); border: 1px dashed rgba(249,91,61,.35); border-radius: 12px; padding: 10px 14px; margin: calc(-1 * var(--s2)) 0 var(--s3); }
     .plan .note { font-size: 14px; color: var(--muted); margin-top: var(--s2); }
+    .plan .per { margin-top: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .plan.main .per { color: var(--accent-soft); }
+    .plan .btn { justify-content: center; white-space: nowrap; }
+    .plan .sub { text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .plan .sub a { color: var(--text); text-underline-offset: 3px; }
+    .plan .sub a:hover { color: var(--accent-soft); }
+    .plan .sub a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; border-radius: 4px; }
+    .plans { grid-template-columns: 1fr 1fr; }
+    .math { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px;
+      padding: 18px 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-2); font-size: 15px; }
+    .math b { font-family: var(--display); font-weight: 600; }
+    .math .vs { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+    .math .win { color: var(--accent); }
+    .trust { margin-top: var(--s3); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+    .trust span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; }
 
     /* moat */
     .moat { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
@@ -261,6 +308,8 @@
     @media (max-width: 900px) {
       .hero-grid, .moat, .claim, .plans { grid-template-columns: 1fr; }
       .phones { height: 430px; margin-top: var(--s3); }
+      .wall { height: 440px; margin-top: var(--s2); }
+      .mq-row .tile { height: 200px; }
       .phone { width: 170px; } .phone.p2 { width: 186px; }
       .phone.p1 { left: 0; } .phone.p2 { left: 50%; transform: translateX(-50%); } .phone.p3 { left: auto; right: 0; }
       .pain-grid, .steps { grid-template-columns: 1fr; }
@@ -276,6 +325,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .rv { opacity: 1; transform: none; transition: none; }
+      .wall-col, .mq-row { animation: none; }
+      .mq-row { flex-wrap: wrap; width: auto; justify-content: center; }
       .btn, .card { transition: none; }
     }
   </style>
@@ -287,7 +338,7 @@
     <a class="logo" href="https://hyperimplement.com/" aria-label="HyperImplement home">
       <img src="../MainLogoTransparent.png" alt="HyperImplement">
     </a>
-    <a class="btn btn-primary" href="#claim" data-cta="nav">Get my free ad <span class="arr">→</span></a>
+    <a class="btn btn-primary" href="#pricing" data-cta="nav">See plans <span class="arr">→</span></a>
   </div>
 </nav>
 
@@ -296,18 +347,14 @@
     <div>
       <p class="eyebrow rv">AI + 3D video ads · Chicago</p>
       <h1 class="rv d1">Fresh ads for your business. <em>Every month.</em></h1>
-      <p class="lede rv d2">Your ads go stale in weeks. We make new cinematic, UGC-style and 3D video ads every month so your page never looks the same twice. Start with 5 ads in 72 hours.</p>
+      <p class="lede rv d2">Your ads go stale in weeks. We make new cinematic, UGC-style and 3D video ads for Reels, Stories and Feed. Try 5 ads for $497, or get 20 new ads every month.</p>
       <div class="ctas rv d3">
-        <a class="btn btn-primary" href="#claim" data-cta="hero">Get my first ad free <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="#work">See the work</a>
+        <a class="btn btn-primary" href="#pricing" data-cta="hero">See the 2 plans <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#claim" data-cta="hero-free">Get a free sample ad</a>
       </div>
-      <p class="fine rv d3">No call needed · <b>First ad free</b> · Then 5 ads for $497</p>
+      <p class="fine rv d3">No call needed · <b>Checkout in 1 minute</b> · Month to month, no contract</p>
     </div>
-    <div class="phones rv d2" aria-hidden="true">
-      <div class="phone p1"><video src="../work/prev-golf-4.mp4" poster="../work/golf-4.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="tag">Product ad</span></div>
-      <div class="phone p2"><video src="../work/prev-sho-july-1.mp4" poster="../work/sho-july-1.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="tag">Restaurant ad</span></div>
-      <div class="phone p3"><video src="../work/prev-artist-2.mp4" poster="../work/artist-2.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="tag">Barbershop ad</span></div>
-    </div>
+    <div class="wall rv d2" aria-hidden="true" id="wall"></div>
   </div>
 </header>
 
@@ -330,28 +377,24 @@
         <p class="eyebrow rv">The work</p>
         <h2 class="rv d1">Ads we made for real businesses.</h2>
       </div>
-      <p class="muted rv d2">Swipe →</p>
+      <p class="muted rv d2" style="max-width:380px;">Restaurants, furniture, golf carts, barbershops, events. Every shape your ads run in.</p>
     </div>
-    <div class="rail" tabindex="0" aria-label="Portfolio of video ads">
-      <div class="card"><video data-src="../work/prev-sho-1.mp4" poster="../work/sho-1.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>SHO Wagyu</b><span>Restaurant · cinematic</span></div></div>
-      <div class="card"><video data-src="../work/prev-golf-5.mp4" poster="../work/golf-5.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>Golf cart dealer</b><span>Product · impossible scene</span></div></div>
-      <div class="card"><video data-src="../work/prev-artist-3.mp4" poster="../work/artist-3.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>The Artist Barbershop</b><span>Local service · brand ad</span></div></div>
-      <div class="card"><video data-src="../work/bear/bear-1.mp4" poster="../work/bear/bear-1.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>Greek Fest</b><span>Event · AI mascot</span></div></div>
-      <div class="card"><video data-src="../work/prev-coke-viral.mp4" poster="../work/coke-viral.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>Movie-style ad</b><span>Viral format · AI film</span></div></div>
-      <div class="card"><video data-src="../work/prev-sho-july-2.mp4" poster="../work/sho-july-2.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>SHO Wagyu</b><span>Restaurant · monthly refresh</span></div></div>
-      <div class="card"><video data-src="../work/prev-golf-4.mp4" poster="../work/golf-4.jpg" muted loop playsinline preload="none"></video><div class="meta"><b>Golf cart dealer</b><span>Product · 3 sizes</span></div></div>
-    </div>
+    <div class="formats rv d2"><span><b>9:16</b> Reels &amp; Stories</span><span><b>1:1</b> Feed</span><span><b>16:9</b> YouTube &amp; web</span><span><b>Video + static</b></span></div>
+  </div>
+  <div class="marquee" id="marquee" aria-label="Moving wall of video ads we made">
+    <div class="mq-row" id="mq1"></div>
+    <div class="mq-row rev" id="mq2"></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <p class="eyebrow rv">How it works</p>
-    <h2 class="rv d1">Try one. Get five. Never run out.</h2>
+    <h2 class="rv d1">Pick a plan. Send photos. Get ads.</h2>
     <div class="steps">
-      <div class="step rv"><span class="k">Step 1 · Free</span><h3>Your first ad, free</h3><p>Send a photo of your product, food or shop. We send back a finished ad in about 48 hours. No call, no card.</p><span class="pill">$0</span></div>
-      <div class="step rv d1"><span class="k">Step 2 · 72 hours</span><h3>Your first batch</h3><p>Like it? Get 5 ads in 72 hours — cinematic, UGC-style or 3D — sized for Reels, Stories and Feed.</p><span class="pill">$497 one-time</span></div>
-      <div class="step on rv d2"><span class="k">Step 3 · Every month</span><h3>Fresh ads, on repeat</h3><p>We research what's working, then deliver a new batch every month — before your old ads burn out.</p><span class="pill">Monthly plan</span></div>
+      <div class="step rv"><span class="k">Step 1 · Today</span><h3>Pick a plan</h3><p>Check out in a minute with card, Apple Pay or Klarna. Not sure yet? Ask for a free sample ad first.</p><span class="pill">2 plans</span></div>
+      <div class="step rv d1"><span class="k">Step 2 · 72 hours</span><h3>Send photos, get ads</h3><p>Get 5 ads in 72 hours — cinematic, UGC-style or 3D — sized for Reels, Stories and Feed.</p><span class="pill">$497 one-time</span></div>
+      <div class="step on rv d2"><span class="k">Step 3 · Every month</span><h3>Fresh ads, on repeat</h3><p>We research what's working, then deliver 20 new ads every month — before your old ads burn out.</p><span class="pill">$1,497 / month</span></div>
     </div>
   </div>
 </section>
@@ -359,38 +402,47 @@
 <section class="band" id="pricing">
   <div class="wrap">
     <p class="eyebrow rv">Pricing</p>
-    <h2 class="rv d1">Start small. Stay fresh.</h2>
+    <h2 class="rv d1">Two plans. No surprises.</h2>
+    <p class="muted rv d2" style="margin-top: var(--s2); max-width: 560px;">Try us once, or put fresh ads on autopilot. Both check out on Stripe in about a minute.</p>
     <div class="plans">
       <div class="plan rv">
-        <span class="label">Start here</span>
+        <span class="label">Try us once</span>
         <h3>Starter Pack</h3>
         <div class="price">$497 <small>one-time</small></div>
+        <p class="per">$99 per ad</p>
         <ul>
           <li>5 finished video ads</li>
-          <li>Delivered in 72 hours</li>
+          <li>Delivered 72 hours after you send photos</li>
           <li>Cinematic, UGC-style or 3D</li>
-          <li>Reels/Stories 9:16 + Feed 4:5 + 1:1</li>
-          <li>No contract</li>
+          <li>Sized for Reels, Stories and Feed (9:16, 4:5, 1:1)</li>
+          <li>Yours to keep. No subscription</li>
         </ul>
-        <p class="credit">Go monthly within 14 days and your $497 counts toward your first month.</p>
-        <a class="btn btn-primary" href="#claim" data-cta="starter" id="checkout-btn">Start with a free ad <span class="arr">→</span></a>
+        <p class="credit">Go monthly within 14 days and the $497 comes off your first month.</p>
+        <a class="btn btn-ghost" href="#claim" data-cta="starter" id="checkout-btn">Buy the Starter Pack <span class="arr">→</span></a>
+        <p class="sub">One payment. Nothing recurring.</p>
       </div>
       <div class="plan main rv d1">
-        <span class="badge">Where most results come from</span>
+        <span class="badge">Best value</span>
         <span class="label">Monthly plan</span>
         <h3>Ad Engine</h3>
-        <div class="price"><span id="retainer-price">$1,500</span> <small>/ month</small></div>
+        <div class="price">$1,497 <small>/ month</small></div>
+        <p class="per">$75 per ad · 24% less per ad</p>
         <ul>
-          <li>12–15 fresh ad creatives every month</li>
-          <li>Video + static, every size you need</li>
+          <li><span><b>20 new ads every month</b> (12 video + 8 static)</span></li>
+          <li>Every size: 9:16, 4:5, 1:1 and 16:9</li>
           <li>Monthly research on what your competitors run</li>
-          <li>New hooks and angles each month</li>
-          <li>Real logo, real product — 3D-accurate, no AI morphing</li>
+          <li>New hooks and angles each month, so ads never go stale</li>
+          <li>Your real logo and product, built in 3D. No AI morphing</li>
+          <li>Month to month. No contract</li>
         </ul>
-        <a class="btn btn-primary" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-landing&amp;utm_campaign=ad-engine" data-cta="retainer-call">Book a quick call <span class="arr">→</span></a>
-        <p class="note">A photo or video shoot can cost thousands — for a single batch.</p>
+        <a class="btn btn-primary" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-landing&amp;utm_campaign=ad-engine" data-cta="engine" id="engine-btn">Start the Ad Engine <span class="arr">→</span></a>
+        <p class="sub">Want to talk first? <a href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-landing&amp;utm_campaign=ad-engine" data-cta="retainer-call">Book a quick call</a></p>
       </div>
     </div>
+    <div class="math rv">
+      <span>Starter: <b>5 ads</b> for $497</span><span class="vs">vs</span><span>Ad Engine: <b class="win">20 ads</b> for $1,497</span><span class="vs">=</span><span><b class="win">4× the ads</b> for 3× the price</span>
+    </div>
+    <div class="trust rv"><span>Secure checkout by Stripe</span><span>Card, Apple Pay, Klarna</span><span>Receipt by email</span></div>
   </div>
 </section>
 
@@ -420,9 +472,11 @@
     <h2 class="rv d1">Quick answers.</h2>
     <div class="faq">
       <details><summary>What do I need to send you?</summary><p>One or two photos of your product, food or shop, plus your logo if you have it. Phone photos are fine — that's the point.</p></details>
-      <details><summary>Is the free ad really free?</summary><p>Yes. No card, no call. If you like it, the Starter Pack gets you five more in 72 hours.</p></details>
+      <details><summary>Which plan should I pick?</summary><p>Starter if you want to test us with one batch. Ad Engine if you run ads every month: you get 4× the ads for 3× the price, and they never go stale.</p></details>
+      <details><summary>Can I cancel the Ad Engine?</summary><p>Yes. It's month to month with no contract. Email us before your next billing date and it stops.</p></details>
+      <details><summary>Can I get a free sample first?</summary><p>Yes. Fill in the form below and we'll make one ad from your real product, free. No card, no call.</p></details>
       <details><summary>Will it look like AI slop?</summary><p>No. We lock your real logo and product in 3D first, then use AI for the scene. Nothing morphs.</p></details>
-      <details><summary>What if I want the monthly plan later?</summary><p>Upgrade within 14 days of your Starter Pack and the $497 you paid counts toward your first month.</p></details>
+      <details><summary>What if I want the monthly plan later?</summary><p>Upgrade within 14 days of your Starter Pack and the $497 you paid comes off your first month. Your thank-you page has the link.</p></details>
       <details><summary>Do you run the ads too?</summary><p>We focus on the creative. If you want us to manage your Meta or Google campaigns as well, ask on the call.</p></details>
       <details><summary>What kinds of businesses do you work with?</summary><p>Restaurants, local services, clinics and product brands — anyone who needs fresh video ads every month.</p></details>
     </div>
@@ -432,8 +486,8 @@
 <section class="band" id="claim">
   <div class="wrap claim">
     <div>
-      <p class="eyebrow">Step 1</p>
-      <h2 class="rv d1">Get your first ad free.</h2>
+      <p class="eyebrow">Not ready to buy?</p>
+      <h2 class="rv d1">Get a free sample ad.</h2>
       <p class="muted" style="margin-top: var(--s2);">Tell us about your business. We'll make one ad from your own product or shop and send it within about 48 hours.</p>
       <ul class="points">
         <li><b>01</b> No card, no call</li>
@@ -481,7 +535,7 @@
   </div>
 </footer>
 
-<a class="btn btn-primary mobile-cta" href="#claim" data-cta="mobile-sticky">Get my first ad free <span class="arr">→</span></a>
+<a class="btn btn-primary mobile-cta" href="#pricing" data-cta="mobile-sticky">See the 2 plans <span class="arr">→</span></a>
 
 <script>
   // ---- Config ---------------------------------------------------------------
@@ -493,6 +547,52 @@
   // Stripe Payment Link for the $497 Starter Pack. Price lives on Stripe's side, so it
   // can't be changed from the browser. Stripe redirects to /ads/thanks/?session_id=…
   const STARTER_CHECKOUT_URL = 'https://buy.stripe.com/6oU9AU3kbgUC8npfbzfrW00'; // live, $497 one-time
+  // Stripe Payment Link for the Ad Engine, $1,497/month subscription → /ads/thanks/?plan=engine&session_id=…
+  const ENGINE_CHECKOUT_URL = 'https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01';
+
+  // Every ad on the wall: real work from /work, shown at its real shape.
+  const ADS = [
+    ['prev-sho-1', 'sho-1', 'r916', 'Restaurant'],
+    ['prev-golf-4', 'golf-4', 'r169', 'Golf carts'],
+    ['prev-lincoln-2', 'lincoln-2', 'r11', 'Furniture'],
+    ['prev-coke-viral', 'coke-viral', 'r43', 'Movie-style ad'],
+    ['prev-artist-3', 'artist-3', 'r916', 'Barbershop'],
+    ['prev-gracie-5', 'gracie-5', 'r169', 'Furniture'],
+    ['prev-sho-july-1', 'sho-july-1', 'r11', 'Restaurant'],
+    ['prev-lincoln-7', 'lincoln-7', 'r916', 'Furniture'],
+    ['prev-golf-5', 'golf-5', 'r169', 'Golf carts'],
+    ['bear/bear-1', 'bear/bear-1', 'r11', 'Event mascot'],
+    ['prev-sho-july-2', 'sho-july-2', 'r916', 'Restaurant'],
+    ['prev-artist-2', 'artist-2', 'r169', 'Barbershop'],
+    ['prev-lincoln-11', 'lincoln-11', 'r11', 'Furniture'],
+    ['prev-eva-2', 'eva-2', 'r169', 'Furniture'],
+    ['prev-lincoln-8', 'lincoln-8', 'r169', 'Furniture'],
+    ['prev-gracie-2', 'gracie-2', 'r169', 'Furniture']
+  ];
+  const tile = ([v, poster, ratio, tag], tagOn) => {
+    const d = document.createElement('div'); d.className = 'tile ' + ratio;
+    d.innerHTML = '<video data-src="../work/' + v + '.mp4" poster="../work/' + poster + '.jpg" muted loop playsinline preload="none"></video>' + (tagOn ? '<span class="tag">' + tag + '</span>' : '');
+    return d;
+  };
+  // Hero wall: tall + square ads in two columns, duplicated once for a seamless loop.
+  (function () {
+    const wall = document.getElementById('wall'); if (!wall) return;
+    const pick = ADS.filter(a => a[2] !== 'r169');
+    const cols = [pick.filter((_, i) => i % 2 === 0), pick.filter((_, i) => i % 2 === 1)];
+    cols.forEach((list, ci) => {
+      const col = document.createElement('div'); col.className = 'wall-col' + (ci ? ' down' : '');
+      [...list, ...list].forEach(a => col.appendChild(tile(a, true)));
+      wall.appendChild(col);
+    });
+  })();
+  // Work marquee: every ad, two rows moving opposite ways.
+  (function () {
+    const rows = [document.getElementById('mq1'), document.getElementById('mq2')]; if (!rows[0]) return;
+    const half = [ADS.filter((_, i) => i % 2 === 0), ADS.filter((_, i) => i % 2 === 1)];
+    rows.forEach((row, ri) => [...half[ri], ...half[ri]].forEach((a, i) => {
+      const t = tile(a, true); if (i >= half[ri].length) t.setAttribute('aria-hidden', 'true'); row.appendChild(t);
+    }));
+  })();
   // ---------------------------------------------------------------------------
 
   function track(gaName, gaParams, pixelName, pixelParams, custom) {
@@ -500,15 +600,17 @@
     try { if (typeof fbq === 'function') fbq(custom ? 'trackCustom' : 'track', pixelName, pixelParams || {}); } catch (e) {}
   }
 
-  if (STARTER_CHECKOUT_URL) {
-    const b = document.getElementById('checkout-btn');
-    const q = new URLSearchParams(location.search);
-    const ref = (q.get('utm_campaign') || q.get('utm_source') || 'ads-landing').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
-    b.href = STARTER_CHECKOUT_URL + '?client_reference_id=' + encodeURIComponent(ref);
+  // Both buttons go straight to Stripe. The ad campaign rides along as client_reference_id
+  // so each payment in Stripe shows which ad it came from.
+  const q = new URLSearchParams(location.search);
+  const ref = (q.get('utm_campaign') || q.get('utm_source') || 'ads-landing').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
+  [['checkout-btn', STARTER_CHECKOUT_URL, 497, 'Starter Pack'], ['engine-btn', ENGINE_CHECKOUT_URL, 1497, 'Ad Engine']].forEach(([id, url, value, name]) => {
+    const b = document.getElementById(id); if (!b || !url) return;
+    b.href = url + '?client_reference_id=' + encodeURIComponent(ref);
     b.rel = 'noopener';
-    b.innerHTML = 'Buy the Starter Pack <span class="arr">→</span>';
-    b.addEventListener('click', () => track('begin_checkout', { value: 497, currency: 'USD' }, 'InitiateCheckout', { value: 497, currency: 'USD' }));
-  }
+    b.addEventListener('click', () => track('begin_checkout', { value, currency: 'USD', items: [{ item_name: name, price: value }] },
+      'InitiateCheckout', { value, currency: 'USD', content_name: name }));
+  });
   document.querySelectorAll('[data-cta="retainer-call"]').forEach(a =>
     a.addEventListener('click', () => track('retainer_call_click', {}, 'Schedule', {})));
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>You're in — HyperImplement Starter Pack</title>
+  <title>You're in — HyperImplement</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,12 +29,16 @@
   fbq('track', 'PageView');
   // Purchase fires once per Stripe checkout session (Stripe appends ?session_id=… on redirect).
   (function () {
-    var sid = new URLSearchParams(location.search).get('session_id');
+    var q = new URLSearchParams(location.search);
+    var sid = q.get('session_id');
     if (!sid) return; // direct visits don't count as purchases
+    var engine = q.get('plan') === 'engine';
+    var value = engine ? 1497 : 497, name = engine ? 'Ad Engine' : 'Starter Pack';
     var key = 'hi_purchase_' + sid;
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
-    fbq('track', 'Purchase', { value: 497, currency: 'USD', content_name: 'Starter Pack' }, { eventID: sid });
-    gtag('event', 'purchase', { transaction_id: sid, value: 497, currency: 'USD', items: [{ item_name: 'Starter Pack', price: 497, quantity: 1 }] });
+    fbq('track', 'Purchase', { value: value, currency: 'USD', content_name: name }, { eventID: sid });
+    if (engine) fbq('track', 'Subscribe', { value: value, currency: 'USD', predicted_ltv: value * 6 }, { eventID: 'sub_' + sid });
+    gtag('event', 'purchase', { transaction_id: sid, value: value, currency: 'USD', items: [{ item_name: name, price: value, quantity: 1 }] });
   })();
   </script>
   <style>
@@ -58,6 +62,11 @@
     .btn:focus-visible, a:focus-visible { outline:2px solid var(--accent-soft); outline-offset:3px; }
     .credit { margin-top:28px; font-size:14px; color:var(--accent-soft); border:1px dashed rgba(249,91,61,.35); border-radius:12px; padding:12px 16px; }
     li a { color:var(--accent-soft); }
+    .upgrade { margin-top:28px; border:1px solid rgba(249,91,61,.4); border-radius:20px; padding:24px; background:radial-gradient(80% 80% at 100% 0%, rgba(249,91,61,.14), transparent 60%), var(--surface); }
+    .upgrade b { font-family:'Unbounded',sans-serif; font-weight:600; font-size:18px; display:block; margin-bottom:6px; }
+    .upgrade p { color:var(--muted); font-size:15px; margin-bottom:18px; }
+    .upgrade .btn { background:transparent; border:1px solid var(--accent); box-shadow:none; }
+    [hidden] { display:none !important; }
     .small { margin-top:24px; font-size:14px; color:var(--muted); }
     .small a { color:var(--text); }
   </style>
@@ -65,16 +74,32 @@
 <body>
 <main>
   <p class="eyebrow">Payment received</p>
-  <h1>You're in. Let's make your ads.</h1>
-  <p class="lede">Thanks for grabbing the Starter Pack. Your receipt is on its way from Stripe. Here's what happens next:</p>
+  <h1 id="title">You're in. Let's make your ads.</h1>
+  <p class="lede" id="lede">Thanks for grabbing the Starter Pack. Your receipt is on its way from Stripe. Here's what happens next:</p>
   <ol>
-    <li><div><b>Send your photos</b><span>Reply to the email we send you (or email <a href="mailto:anthonyscollins21@gmail.com?subject=Starter%20Pack%20photos">anthonyscollins21@gmail.com</a>) with 2–5 photos of your product, food or shop, plus your logo.</span></div></li>
-    <li><div><b>Quick kickoff (optional)</b><span>15 minutes to pick the style: cinematic, UGC-style or 3D. Skip it and we'll choose what fits your brand.</span></div></li>
-    <li><div><b>5 ads in 72 hours</b><span>Delivered in 9:16, 4:5 and 1:1 — ready for Reels, Stories and Feed.</span></div></li>
+    <li><div><b>Send your photos</b><span>Email <a href="mailto:anthonyscollins21@gmail.com?subject=Ad%20photos">anthonyscollins21@gmail.com</a> 2–5 photos of your product, food or shop, plus your logo. Phone photos are fine.</span></div></li>
+    <li><div><b id="kick-t">Quick kickoff (optional)</b><span id="kick-d">15 minutes to pick the style: cinematic, UGC-style or 3D. Skip it and we'll choose what fits your brand.</span></div></li>
+    <li><div><b id="del-t">5 ads in 72 hours</b><span id="del-d">Delivered in 9:16, 4:5 and 1:1, ready for Reels, Stories and Feed.</span></div></li>
   </ol>
-  <a class="btn" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-thanks&amp;utm_campaign=starter-kickoff">Book my kickoff <span>→</span></a>
-  <p class="credit">Want fresh ads every month? Go monthly within 14 days and your $497 counts toward your first month.</p>
+  <a class="btn" id="kick-btn" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-thanks&amp;utm_campaign=starter-kickoff">Book my kickoff <span>→</span></a>
+  <div class="upgrade" id="upgrade">
+    <b>Want 20 fresh ads every month?</b>
+    <p>Upgrade to the Ad Engine within 14 days and your $497 comes off month one: <strong style="color:var(--text)">$1,000 for your first 20 ads</strong>, then $1,497 a month. Cancel anytime.</p>
+    <a class="btn" href="https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01?prefilled_promo_code=STARTER497&amp;client_reference_id=starter-upgrade">Upgrade with my $497 credit <span>→</span></a>
+  </div>
   <p class="small"><a href="../">← Back to the page</a></p>
 </main>
+<script>
+  if (new URLSearchParams(location.search).get('plan') === 'engine') {
+    document.getElementById('title').textContent = 'Welcome to the Ad Engine.';
+    document.getElementById('lede').textContent = 'Your subscription is live and your receipt is on its way from Stripe. Here is how your first month works:';
+    document.getElementById('kick-t').textContent = 'Kickoff call (recommended)';
+    document.getElementById('kick-d').textContent = '30 minutes on your offer, your customers and what your competitors run, so month one hits the right angles.';
+    document.getElementById('del-t').textContent = '20 new ads every month';
+    document.getElementById('del-d').textContent = '12 video + 8 static, in every size you run. A fresh batch lands each month before your old ads burn out.';
+    document.getElementById('kick-btn').href = 'https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&utm_source=ads-thanks&utm_campaign=engine-kickoff';
+    document.getElementById('upgrade').hidden = true;
+  }
+</script>
 </body>
 </html>
