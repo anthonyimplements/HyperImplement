@@ -448,7 +448,7 @@
       </div>
       <div class="row">
         <label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-        <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
       </div>
       <label>Website or Instagram<input name="website" maxlength="200" placeholder="yourbusiness.com or @handle"></label>
       <label>What kind of business?
@@ -487,6 +487,9 @@
   // ---- Config ---------------------------------------------------------------
   // Leads go to the same GoHighLevel inbound webhook as the main site.
   const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/alEN2jCxcJXw4HV12875/webhook-trigger/076693fc-5182-451e-a94d-05766b4fae44';
+  // Web3Forms (lead email to Anthony), same public client-side key as the main site.
+  const WEB3FORMS_KEY = '823c8dca-63fe-4064-9465-bb9369ca81e5';
+  const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   // Stripe Payment Link for the $497 Starter Pack. Price lives on Stripe's side, so it
   // can't be changed from the browser. Stripe redirects to /ads/thanks/?session_id=…
   const STARTER_CHECKOUT_URL = 'https://buy.stripe.com/6oU9AU3kbgUC8npfbzfrW00'; // live, $497 one-time
@@ -538,13 +541,14 @@
     msg.className = 'form-msg'; msg.textContent = '';
     if (form.company_url.value || Date.now() - loadedAt < 3000) return; // honeypot + too-fast bot
     const name = form.name.value.trim(), email = form.email.value.trim(), business = form.business.value.trim();
-    if (!name || !business || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      msg.className = 'form-msg err'; msg.textContent = 'Please add your name, business name and a valid email.'; return;
+    const phone = form.phone.value.trim();
+    if (!name || !business || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || phone.replace(/\D/g, '').length < 10) {
+      msg.className = 'form-msg err'; msg.textContent = 'Please add your name, business name, a valid email and a phone number.'; return;
     }
     const parts = name.split(/\s+/);
     const payload = {
       firstName: parts[0], lastName: parts.slice(1).join(' '), name, email,
-      phone: form.phone.value.trim(), companyName: business, website: form.website.value.trim(),
+      phone, companyName: business, website: form.website.value.trim(),
       businessType: form.type.value, message: form.notes.value.trim(),
       source: 'ads-landing', offer: 'free-ad → starter-497 → ad-engine-retainer',
       tags: ['free-ad-request', 'ads-landing'], page: location.href,
@@ -553,8 +557,17 @@
     const btn = form.querySelector('button[type=submit]');
     const label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      const res = await fetch(GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error(res.status);
+      const ghl = fetch(GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        .then(res => { if (!res.ok) throw new Error('GHL ' + res.status); });
+      const mail = fetch(WEB3FORMS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'New HyperImplement lead: free ad (/ads)', from_name: 'HyperImplement Website',
+          replyto: email, botcheck: '', name, email, phone, company: business, website: payload.website, service: payload.businessType,
+          message: payload.message, form: 'ads-free-ad', page: location.href, submitted_at: new Date().toISOString() }) })
+        .then(res => res.json()).then(d => { if (!d || d.success !== true) throw new Error('Web3Forms ' + (d && d.message)); });
+      const results = await Promise.allSettled([ghl, mail]);
+      const failed = results.filter(x => x.status === 'rejected');
+      failed.forEach(x => console.error(x.reason));
+      if (failed.length === results.length) throw failed[0].reason;
       track('generate_lead', { method: 'free_ad' }, 'Lead', { content_name: 'free-ad' });
       form.style.display = 'none';
       document.getElementById('form-done').classList.add('show');
