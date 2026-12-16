@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're in — HyperImplement Starter Pack</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DW4LEG1DV7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DW4LEG1DV7');
+  </script>
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4414445518827759');
+  fbq('track', 'PageView');
+  // Purchase fires once per Stripe checkout session (Stripe appends ?session_id=… on redirect).
+  (function () {
+    var sid = new URLSearchParams(location.search).get('session_id');
+    if (!sid) return; // direct visits don't count as purchases
+    var key = 'hi_purchase_' + sid;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+    fbq('track', 'Purchase', { value: 497, currency: 'USD', content_name: 'Starter Pack' }, { eventID: sid });
+    gtag('event', 'purchase', { transaction_id: sid, value: 497, currency: 'USD', items: [{ item_name: 'Starter Pack', price: 497, quantity: 1 }] });
+  })();
+  </script>
+  <style>
+    :root { --accent:#F95B3D; --accent-soft:#FFB3A3; --bg:#0D0D0D; --surface:#1A1A1A; --line:rgba(255,255,255,.09); --text:#F5F5F5; --muted:rgba(245,245,245,.62); --spring:cubic-bezier(.2,.9,.25,1.15); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'IBM Plex Sans',sans-serif; line-height:1.7; min-height:100vh; display:grid; place-items:center; padding:40px 24px;
+      background-image: radial-gradient(40% 40% at 80% 10%, rgba(249,91,61,.18), transparent 70%), radial-gradient(30% 40% at 10% 90%, rgba(201,56,30,.12), transparent 70%); }
+    main { width:min(620px,100%); }
+    .eyebrow { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+    h1 { font-family:'Unbounded',sans-serif; font-size:clamp(34px,6vw,52px); letter-spacing:-0.03em; line-height:1.05; margin:16px 0 20px; }
+    .lede { color:var(--muted); font-size:18px; }
+    ol { list-style:none; margin:40px 0; display:grid; gap:16px; counter-reset:s; }
+    li { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px; display:grid; grid-template-columns:36px 1fr; gap:14px;
+      box-shadow:0 20px 40px -30px rgba(0,0,0,.9); }
+    li::before { counter-increment:s; content:counter(s); width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:rgba(249,91,61,.14); color:var(--accent); font-family:'IBM Plex Mono',monospace; }
+    li b { font-family:'Unbounded',sans-serif; font-weight:600; font-size:16px; display:block; margin-bottom:2px; }
+    li span { color:var(--muted); font-size:15px; }
+    .btn { display:inline-flex; gap:10px; align-items:center; padding:16px 26px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-family:'Unbounded',sans-serif; font-weight:600; font-size:15px;
+      box-shadow:0 10px 30px -8px rgba(249,91,61,.55); transition:transform .35s var(--spring); }
+    .btn:hover { transform:translateY(-2px); } .btn:active { transform:translateY(1px) scale(.98); }
+    .btn:focus-visible, a:focus-visible { outline:2px solid var(--accent-soft); outline-offset:3px; }
+    .credit { margin-top:28px; font-size:14px; color:var(--accent-soft); border:1px dashed rgba(249,91,61,.35); border-radius:12px; padding:12px 16px; }
+    li a { color:var(--accent-soft); }
+    .small { margin-top:24px; font-size:14px; color:var(--muted); }
+    .small a { color:var(--text); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Payment received</p>
+  <h1>You're in. Let's make your ads.</h1>
+  <p class="lede">Thanks for grabbing the Starter Pack. Your receipt is on its way from Stripe. Here's what happens next:</p>
+  <ol>
+    <li><div><b>Send your photos</b><span>Reply to the email we send you (or email <a href="mailto:anthonyscollins21@gmail.com?subject=Starter%20Pack%20photos">anthonyscollins21@gmail.com</a>) with 2–5 photos of your product, food or shop, plus your logo.</span></div></li>
+    <li><div><b>Quick kickoff (optional)</b><span>15 minutes to pick the style: cinematic, UGC-style or 3D. Skip it and we'll choose what fits your brand.</span></div></li>
+    <li><div><b>5 ads in 72 hours</b><span>Delivered in 9:16, 4:5 and 1:1 — ready for Reels, Stories and Feed.</span></div></li>
+  </ol>
+  <a class="btn" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-thanks&amp;utm_campaign=starter-kickoff">Book my kickoff <span>→</span></a>
+  <p class="credit">Want fresh ads every month? Go monthly within 14 days and your $497 counts toward your first month.</p>
+  <p class="small"><a href="../">← Back to the page</a></p>
+</main>
+</body>
+</html>
