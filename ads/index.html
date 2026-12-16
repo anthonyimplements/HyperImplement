@@ -594,7 +594,7 @@
   // Old site clips live in ../work/, new ones in ../work/ads/. Rank = my best-to-worst pick (1 = best).
   const W = '../work/', A = '../work/ads/';
   const ad = (id, prev, poster, full, ratio, label, rank) => ({ id, prev, poster, full, ratio, label, rank });
-  const N = (slug, ratio, label, rank = 0) => ad(slug, A + slug + '-prev.mp4', A + slug + '.jpg', A + slug + '.mp4', ratio, label, rank);
+  const N = (slug, ratio, label, rank = 0) => ad(slug, A + slug + '-prev.mp4?v=2', A + slug + '.jpg?v=2', A + slug + '.mp4', ratio, label, rank);
   const O = (slug, ratio, label, rank = 0) => ad(slug, W + 'prev-' + slug + '.mp4', W + slug + '.jpg', W + slug + '.mp4', ratio, label, rank);
   const ADS = {
     coke: O('coke-viral', 'r43', 'Movie-style ad · 5M views', 1),
