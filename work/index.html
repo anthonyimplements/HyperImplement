@@ -256,62 +256,97 @@
     .hero-meta b { color: var(--text); font-weight: 500; }
 
     /* FILTERS */
-    .wall-section { padding: 8px 48px 72px; background: var(--bg); }
-    .wall-inner { max-width: 1240px; margin: 0 auto; }
+    .wall-section { padding: 8px 0 80px; background: var(--bg); }
+    .wall-inner { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+    .wall-head {
+      display: flex; align-items: end; justify-content: space-between; gap: 20px;
+      flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .wall-head h2 { font-size: clamp(26px, 3.4vw, 40px); }
+    .wall-note { color: var(--text-sec); font-size: 14px; max-width: 360px; }
     .filters {
       display: flex; flex-wrap: wrap; gap: 8px;
       position: sticky; top: 72px; z-index: 40;
-      padding: 12px 0 16px;
-      background: linear-gradient(to bottom, #fff 70%, rgba(255,255,255,0));
+      padding: 14px 0 16px;
+      background: linear-gradient(to bottom, #fff 78%, rgba(255,255,255,0));
     }
     .pill {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bg-surface);
       color: var(--text-sec);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .pill:hover { border-color: var(--border-acc); color: var(--text); transform: translateY(-1px); }
+    .pill:hover { border-color: var(--border-acc); color: var(--text); background: #fff; }
     .pill[aria-pressed="true"] {
       background: var(--text); color: #fff; border-color: var(--text);
+      box-shadow: 0 8px 18px -12px rgba(13,13,13,0.55);
     }
     .pill .count { opacity: 0.7; margin-left: 6px; }
 
-    /* MASONRY WALL */
-    .wall {
-      column-count: 4;
-      column-gap: 14px;
+    /* AUTO-SCROLL WALL — never pauses on hover */
+    .marquee {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      overflow: hidden;
+      padding: 8px 0 4px;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+              mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    }
+    .mq-row {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: slide-left 78s linear infinite;
+      animation-play-state: running;
+      will-change: transform;
+    }
+    .mq-row.rev { animation-name: slide-right; animation-duration: 92s; }
+    .mq-row.slow { animation-duration: 108s; }
+    .mq-row:hover,
+    .mq-row:focus-within,
+    .marquee:hover .mq-row,
+    .card:hover { animation-play-state: running; }
+    @keyframes slide-left {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes slide-right {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
     }
     .card {
-      break-inside: avoid;
+      flex: 0 0 auto;
       display: block;
-      width: 100%;
-      margin: 0 0 14px;
+      width: max-content;
+      height: 292px;
       padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 20px;
       overflow: hidden;
       background: var(--bg-elevated);
       cursor: pointer;
       position: relative;
       text-align: left;
-      box-shadow: 0 10px 28px -22px rgba(0,0,0,0.35);
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s;
+      box-shadow: 0 18px 36px -28px rgba(13,13,13,0.45), 0 8px 18px -16px rgba(249,91,61,0.28);
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
     .card:hover, .card:focus-visible {
-      transform: translateY(-5px);
       border-color: var(--border-acc);
-      box-shadow: 0 20px 42px rgba(249,91,61,0.18), 0 6px 16px rgba(0,0,0,0.10);
+      box-shadow: 0 22px 40px rgba(249,91,61,0.18), 0 8px 18px rgba(0,0,0,0.10);
     }
     .card-media {
       position: relative;
-      width: 100%;
+      height: 100%;
+      width: auto;
       background: #111;
       overflow: hidden;
     }
@@ -319,7 +354,7 @@
       width: 100%; height: 100%; object-fit: cover;
       transition: transform 0.45s var(--ease);
     }
-    .card:hover .card-media img, .card:hover .card-media video { transform: scale(1.05); }
+    .card:hover .card-media img, .card:hover .card-media video { transform: scale(1.04); }
     .card-media video {
       position: absolute; inset: 0; opacity: 0;
       pointer-events: none;
@@ -327,19 +362,22 @@
     .card.previewing video { opacity: 1; }
     .card-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(13,13,13,0.72), transparent 48%);
+      background: linear-gradient(to top, rgba(13,13,13,0.74), transparent 46%);
       pointer-events: none;
     }
     .card-play {
       position: absolute; top: 50%; left: 50%;
-      width: 48px; height: 48px; margin: -24px 0 0 -24px;
-      border-radius: 50%; background: rgba(249,91,61,0.94);
-      display: grid; place-items: center;
-      opacity: 0; transform: scale(0.8);
+      min-width: 86px; height: 36px; margin: -18px 0 0 -43px;
+      padding: 0 14px 0 12px;
+      border-radius: 999px; background: rgba(249,91,61,0.95);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      opacity: 0; transform: scale(0.86);
       transition: opacity 0.2s, transform 0.3s var(--ease);
       box-shadow: 0 10px 24px -8px rgba(249,91,61,0.7);
+      color: #fff; font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.1em; text-transform: uppercase;
     }
-    .card-play svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+    .card-play svg { width: 12px; height: 12px; fill: #fff; }
     .card:hover .card-play, .card:focus-visible .card-play { opacity: 1; transform: scale(1); }
     .card-tags {
       position: absolute; top: 10px; left: 10px; right: 10px;
@@ -356,16 +394,21 @@
       position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; color: #fff;
     }
     .card-meta b {
-      display: block; font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; font-family: var(--font-display); font-size: 13px; font-weight: 700;
       letter-spacing: -0.02em; line-height: 1.25;
-      overflow-wrap: break-word;
     }
     .card-meta span {
       display: block; margin-top: 4px;
       font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
       text-transform: uppercase; color: rgba(255,255,255,0.78);
     }
-    .wall-empty { display: none; padding: 48px 0; color: var(--text-sec); }
+    .wall-empty { display: none; padding: 48px; color: var(--text-sec); }
+    .wall-hint {
+      max-width: 1240px; margin: 18px auto 0; padding: 0 48px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
 
     /* LIGHTBOX */
     .lb {
@@ -478,49 +521,41 @@
     }
     .footer-bottom a { color: var(--accent); text-decoration: none; }
 
-    .mobile-cta {
-      display: none;
-    }
-
-    @media (max-width: 1100px) {
-      .wall { column-count: 3; }
-    }
     @media (max-width: 900px) {
       .book-inner, .footer-top { grid-template-columns: 1fr; }
-      .wall { column-count: 2; }
+      .card { height: 220px; border-radius: 16px; }
     }
     @media (max-width: 768px) {
       .nav { padding: 14px 20px; padding-top: max(14px, env(safe-area-inset-top)); }
       .nav.scrolled { padding: 10px 20px; padding-top: max(10px, env(safe-area-inset-top)); }
       .nav-links { display: none; }
       .nav-hamburger, .nav-mobile-menu { display: flex; }
-      .hero, .wall-section, .book, footer { padding-left: 20px; padding-right: 20px; }
+      .hero, .book, footer { padding-left: 20px; padding-right: 20px; }
+      .wall-inner, .wall-hint { padding-left: 20px; padding-right: 20px; }
       .hero { padding-top: max(108px, calc(88px + env(safe-area-inset-top))); padding-bottom: 28px; }
-      .filters { top: 62px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
+      .filters {
+        top: 62px;
+        flex-wrap: wrap;
+        overflow: visible;
+        padding: 12px 0 14px;
+      }
       .pill { flex: 0 0 auto; }
-      .card-play { opacity: 0.92; transform: scale(0.9); }
+      .card { height: 196px; }
+      .card-play { opacity: 0.95; transform: scale(0.92); min-width: 74px; height: 32px; margin: -16px 0 0 -37px; }
       .card-meta b { font-size: 11px; }
       .card-meta span { font-size: 9px; }
+      .marquee { gap: 12px; }
+      .mq-row { gap: 10px; }
       .footer-logo-pill img { height: 32px; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .lb { padding: 80px 12px 20px; }
       .lb video, .lb img { max-height: calc(100vh - 250px); }
       .lb-nav { display: none; }
-      .mobile-cta {
-        display: flex; position: fixed; left: 16px; right: 16px;
-        bottom: max(16px, env(safe-area-inset-bottom)); z-index: 80;
-        justify-content: center;
-      }
-      .mobile-cta.is-hidden { display: none; }
-      body { padding-bottom: 84px; }
-      body.cta-away { padding-bottom: 0; }
-    }
-    @media (max-width: 420px) {
-      .wall { column-count: 2; column-gap: 10px; }
-      .card { margin-bottom: 10px; border-radius: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .card, .card-media img, .card-media video, .btn-primary, .btn-dark { transition: none; }
+      .mq-row { animation: none; flex-wrap: wrap; width: auto; justify-content: center; padding: 0 20px; }
+      .marquee { -webkit-mask-image: none; mask-image: none; }
     }
   </style>
 </head>
@@ -554,7 +589,7 @@
     <div class="hero-inner">
       <p class="label">HyperImplement · Chicago studio</p>
       <h1>The work, <em>all on one wall.</em></h1>
-      <p class="hero-lead">Ads, films, and festival clips made for real brands. Filter the wall, tap a piece to watch it with sound, or open a still up close. Then book a call with Anthony.</p>
+      <p class="hero-lead">Ads, films, and festival clips made for real brands. The wall keeps moving. Filter it, tap a piece to watch with sound, or open a still up close. Then book a call with Anthony.</p>
       <div class="hero-ctas">
         <a class="btn-primary" href="#book">Book a Discovery Call</a>
         <a class="btn-ghost" href="#wall">Browse the wall</a>
@@ -565,10 +600,18 @@
 
   <section class="wall-section" id="wall">
     <div class="wall-inner">
+      <div class="wall-head">
+        <div>
+          <p class="label">The wall</p>
+          <h2>Every piece, in motion.</h2>
+        </div>
+        <p class="wall-note">Rows keep scrolling while you browse. Tap any card to watch it with sound or inspect a still.</p>
+      </div>
       <div class="filters" id="filters" role="toolbar" aria-label="Filter work by category"></div>
-      <div class="wall" id="wall-grid"></div>
-      <p class="wall-empty" id="wall-empty">Nothing in this filter.</p>
     </div>
+    <div class="marquee" id="wall-grid" aria-label="Auto-scrolling wall of HyperImplement work"></div>
+    <p class="wall-empty" id="wall-empty">Nothing in this filter.</p>
+    <p class="wall-hint">Tap any card to open it</p>
   </section>
 
   <section class="book" id="book">
@@ -624,8 +667,6 @@
       <p>Built with AI by <a href="../index.html">HyperImplement</a></p>
     </div>
   </footer>
-
-  <a class="btn-primary mobile-cta" href="#book">Book a Discovery Call</a>
 
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
     <button class="lb-close" type="button" id="lb-close" aria-label="Close">×</button>
@@ -752,10 +793,12 @@
         CATS.filter(c => c.id !== 'all' && map[c.id]).map(c => `<span><b>${map[c.id]}</b> ${c.label.toLowerCase()}</span>`).join('');
     }
 
-    function cardHTML(item, i) {
-      const play = item.still ? '' : '<span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+    function cardHTML(item, i, hidden) {
+      const playLabel = item.still ? 'View' : 'Play';
+      const play = `<span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${playLabel}</span>`;
       const preview = item.still ? '' : `<video muted loop playsinline preload="none" poster="${item.poster}" data-preview="${item.preview}"></video>`;
-      return `<button class="card" type="button" data-index="${i}" aria-label="${item.still ? 'View' : 'Play'} ${item.title}">
+      const hide = hidden ? ' tabindex="-1" aria-hidden="true"' : '';
+      return `<button class="card" type="button" data-index="${i}"${hide} aria-label="${playLabel} ${item.title}">
         <span class="card-media" style="aspect-ratio:${item.ratio}">
           <img src="${item.poster}" alt="" loading="lazy" decoding="async" />
           ${preview}
@@ -767,11 +810,35 @@
       </button>`;
     }
 
+    function fillTrack(list, minCount) {
+      const out = [];
+      while (out.length < minCount) out.push.apply(out, list);
+      return out;
+    }
+
+    function splitRows(list, rowCount) {
+      if (list.length < rowCount) {
+        return Array.from({ length: rowCount }, (_, i) => list.slice(i).concat(list.slice(0, i)));
+      }
+      const rows = Array.from({ length: rowCount }, () => []);
+      list.forEach((item, i) => rows[i % rowCount].push(item));
+      return rows.filter(row => row.length);
+    }
+
     function renderWall() {
       visible = filter === 'all' ? ITEMS.slice() : ITEMS.filter(item => item.cat === filter);
       const grid = document.getElementById('wall-grid');
-      grid.innerHTML = visible.map(cardHTML).join('');
       document.getElementById('wall-empty').style.display = visible.length ? 'none' : 'block';
+      if (!visible.length) { grid.innerHTML = ''; return; }
+      const rowCount = visible.length === 1 ? 2 : visible.length < 8 ? 2 : visible.length < 20 ? 3 : 4;
+      const minPerRow = visible.length === 1 ? 8 : 6;
+      const rows = splitRows(visible, rowCount).map(row => fillTrack(row, minPerRow));
+      grid.innerHTML = rows.map((row, ri) => {
+        const cls = 'mq-row' + (ri % 2 ? ' rev' : '') + (ri === rows.length - 1 && rows.length > 2 ? ' slow' : '');
+        const cards = row.map(item => cardHTML(item, visible.indexOf(item), false)).join('') +
+          row.map(item => cardHTML(item, visible.indexOf(item), true)).join('');
+        return `<div class="${cls}">${cards}</div>`;
+      }).join('');
       bindPreviews();
     }
 
@@ -887,25 +954,6 @@
     });
     const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
-
-    const stickyCta = document.querySelector('.mobile-cta');
-    if (stickyCta) {
-      const book = document.getElementById('book');
-      const foot = document.querySelector('footer');
-      const syncCta = () => {
-        const hide = [book, foot].some(el => {
-          if (!el) return false;
-          const r = el.getBoundingClientRect();
-          return r.top < innerHeight - 40 && r.bottom > 80;
-        }) || document.getElementById('lightbox').classList.contains('open');
-        stickyCta.classList.toggle('is-hidden', hide);
-        document.body.classList.toggle('cta-away', hide);
-      };
-      window.addEventListener('scroll', syncCta, { passive: true });
-      window.addEventListener('resize', syncCta);
-      new MutationObserver(syncCta).observe(document.getElementById('lightbox'), { attributes: true, attributeFilter: ['class'] });
-      syncCta();
-    }
 
     renderFilters();
     renderWall();
