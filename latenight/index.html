@@ -1,21 +1,81 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>An ad for Late Night Med Spa</title>
-<link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="icon" href="/favicon-32.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DW4LEG1DV7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DW4LEG1DV7');</script>
 <style>
-*{box-sizing:border-box;margin:0}body{background:#1A1A1A;color:#F5F5F5;font:400 17px/1.6 'IBM Plex Sans',sans-serif;min-height:100svh}
-main{max-width:980px;margin:auto;padding:28px 20px 40px;display:grid;gap:26px;justify-items:center}
-h1{font:700 clamp(30px,8vw,52px)/1.04 'Instrument Sans',sans-serif;letter-spacing:-.03em;text-wrap:balance}
-video{display:block;height:min(68svh,760px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}
-.t{max-width:350px;width:100%}.t p{margin-top:14px}.s{font-size:14px;color:#b9b4b4}
-a{display:block;margin-top:22px;padding:16px 22px;border-radius:10px;background:#B91C1C;color:#fff;font:600 18px/1.3 'Instrument Sans',sans-serif;text-align:center;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
-a:hover{background:#a31818;transform:translateY(-2px)}a:active{transform:scale(.98)}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(min-width:800px){main{grid-template-columns:auto 1fr;align-items:center;gap:64px;min-height:100svh}}
-@media(prefers-reduced-motion:reduce){a{transition:none}}
+:root{--ink:#1c060b;--wine:#33101a;--line:#5d2a36;--soft:#dcc5ca;--red:#d92c3a;--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font:400 17px/1.6 'IBM Plex Sans',sans-serif}
+h1,h2,h3,.btn,.price{font-family:'Instrument Sans',sans-serif}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,8.4vw,56px)}h2{font-size:clamp(28px,6.6vw,42px)}h3{font-size:20px;font-weight:600}
+section{padding:56px 20px}.in{max-width:1000px;margin:auto}p{max-width:58ch}h1+p,h2+p{margin-top:14px}
+.soft{color:var(--soft)}.small{font-size:14px;color:var(--soft)}a{color:#fff}
+.btn{display:block;width:100%;border:0;cursor:pointer;margin-top:22px;padding:17px 22px;border-radius:10px;background:var(--red);color:#fff;font-size:18px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none;transition:transform .2s var(--spring)}
+.btn:hover{background:#c42532;transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{padding-top:24px}.hero .in{display:grid;gap:26px;justify-items:center}
+.hero video{display:block;height:min(66svh,740px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}
+.t{width:100%;max-width:400px}.t .small{margin-top:14px}
+.ideas{background:var(--wine)}.row{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px 8px}
+.row figure{scroll-snap-align:center}.row video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000}
+figcaption{margin-top:10px;color:var(--soft);font-size:15px;line-height:1.45}figcaption b{display:block;color:#fff;font:600 18px/1.3 'Instrument Sans'}
+.plans{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}.plans div{padding:22px 0;border-bottom:1px solid var(--line)}
+.btn.alt{background:none;border:1px solid #b9808b;margin-top:16px;padding:13px 20px;font-size:16px}.btn.alt:hover{background:var(--wine)}.price{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.claim{background:var(--wine)}form{display:grid;gap:16px;margin-top:24px;max-width:460px}label{font-weight:500}
+input{display:block;width:100%;margin-top:6px;padding:14px;border-radius:9px;border:1px solid #8a5561;background:var(--ink);color:#fff;font:inherit}
+form .btn{margin-top:4px}.hp{position:absolute;left:-9999px}.msg{color:#ffb9bf;min-height:1.6em}#done{outline:0;display:none;max-width:460px;margin-top:8px}
+footer{padding:34px 20px 48px}
+@media(min-width:800px){section{padding:88px 40px}.hero{padding-top:40px}.hero .in{grid-template-columns:auto 1fr;gap:64px;align-items:center}.row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:24px;margin-inline:0;padding:0;overflow:visible}.plans{grid-template-columns:1fr 1fr;column-gap:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style></head><body><main>
-<video controls playsinline preload="metadata" poster="poster.jpg" src="ad.mp4"></video>
+<section class="hero"><div class="in">
+<video id="ad" controls playsinline preload="metadata" poster="poster.jpg" src="ad.mp4"></video>
 <div class="t"><h1>We made this for Late Night Med Spa.</h1>
-<p>It's free, and it's yours to use. If you'd like more like it, let's talk.</p>
-<a href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=dropoff&amp;utm_campaign=latenight">Book a call with Anthony</a>
-<p class="s">Anthony, HyperImplement, Lakeview East. This is a sample ad, not an official Late Night Med Spa video. The people in it are AI-generated.</p></div>
-</main></body></html>
+<p>It's free, and it's yours to use. Tell us where to send it and you'll get the full-quality file.</p>
+<a class="btn" href="#claim" data-e="claim_click">Send me the video</a>
+<p class="small">This is a sample ad, not an official Late Night Med Spa video. The people in it are AI-generated.</p></div>
+</div></section>
+<section class="ideas"><div class="in"><h2>Every treatment can have its own.</h2>
+<p class="soft">Each one is a short video you can post by itself. No before-and-afters and no promises about results.</p>
+<div class="row">
+<figure><video muted loop playsinline preload="none" poster="silk.jpg" data-src="silk.mp4" aria-label="Crumpled red silk smoothing out"></video><figcaption><b>Botox</b>Think silk.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="rose.jpg" data-src="rose.mp4" aria-label="A red rose opening"></video><figcaption><b>Filler</b>Think rose petals.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="marble.jpg" data-src="marble.mp4" aria-label="A line of light along the jaw of a marble bust"></video><figcaption><b>Fiber Lift</b>Think light, under the skin.</figcaption></figure>
+</div></div></section>
+<section><div class="in"><h2>If you want more like it</h2><p class="soft">We make the ads. You post them. Go monthly within 14 days of a Starter Pack and the $497 comes off your first month.</p>
+<div class="plans">
+<div><h3>Starter Pack</h3><p class="price">$497 once</p><p class="soft">5 finished video ads, delivered 72 hours after you send photos. Nothing recurring.</p><a class="btn alt" data-e="starter_click" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=dropoff&amp;utm_campaign=latenight-starter">Talk about 5 ads</a></div>
+<div><h3>Ad Engine</h3><p class="price">$1,497 a month</p><p class="soft">20 new ads every month: 12 video and 8 static. Month to month, no contract.</p><a class="btn alt" data-e="engine_click" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=dropoff&amp;utm_campaign=latenight-engine">Talk about monthly ads</a></div>
+</div><p class="small" style="margin-top:18px"><a href="/ads/?utm_source=dropoff&amp;utm_campaign=latenight#work" data-e="plans_click">See ads we've made and what's in each plan</a></p></div></section>
+<section class="claim" id="claim"><div class="in"><div id="ask"><h2>Where should we send it?</h2>
+<p class="soft">Anthony will send you the video personally. No cost and nothing to sign up for.</p>
+<form id="f" novalidate><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+<label>Phone, if you'd rather get a text<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+<label>Which treatment should we do next? (optional)<input name="next" maxlength="120" placeholder="Laser, facials, Botox parties…"></label>
+<input class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" id="msg" role="alert"></p><button class="btn">Send me the video</button></form></div>
+<div id="done" role="status" tabindex="-1"><h2>Got it. It's on the way.</h2><p class="soft">Want to talk about the next one? Pick a time that works for you.</p>
+<a class="btn" data-e="call_click" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=dropoff&amp;utm_campaign=latenight">Book a call with Anthony</a></div>
+</div></section></main>
+<footer><div class="in small">Anthony, HyperImplement, Lakeview East. Rather talk first? <a data-e="call_click" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=dropoff&amp;utm_campaign=latenight">Book a call</a>.</div></footer>
+<script>
+const T=(e,p)=>{try{gtag('event','latenight_'+e,p||{})}catch(_){}};
+document.querySelectorAll('[data-e]').forEach(a=>a.addEventListener('click',()=>T(a.dataset.e)));
+const ad=document.getElementById('ad');ad.addEventListener('play',()=>T('video_play'),{once:true});ad.addEventListener('ended',()=>T('video_finished'),{once:true});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:i})=>{if(i&&!still){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+document.querySelectorAll('.row video').forEach(v=>io.observe(v));
+const f=document.getElementById('f'),m=document.getElementById('msg');
+f.addEventListener('submit',async ev=>{ev.preventDefault();m.textContent='';if(f.company_url.value)return;
+ const name=f.name.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim(),next=f.next.value.trim();
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Please add your name and a working email.';return}
+ const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'823c8dca-63fe-4064-9465-bb9369ca81e5',subject:'Late Night Med Spa wants their video',from_name:'HyperImplement Website',replyto:email,name,email,phone,next_treatment:next,form:'latenight-claim',page:location.href})});
+  const d=await r.json();if(!d.success)throw 0;T('claimed');document.getElementById('ask').style.display='none';const k=document.getElementById('done');k.style.display='block';k.focus()}
+ catch(_){m.textContent="That didn't send. Check your connection and try again.";b.disabled=false;b.textContent='Send me the video'}});
+</script></body></html>
