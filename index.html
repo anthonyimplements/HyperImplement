@@ -2670,6 +2670,8 @@
         poster:'work/lincoln-2.jpg',  src:'work/lincoln-2.mp4' },
       { label:'Restaurant Advertisement',        dur:'0:08', ratio:'9 / 16',
         poster:'work/sho-1.jpg',    src:'work/sho-1.mp4' },
+      { label:'Restaurant Advertisement',        dur:'0:44', ratio:'9 / 16',
+        poster:'work/steakhouse-tasting.jpg', src:'work/steakhouse-tasting.mp4' },
       { label:'Furniture Advertisement',         dur:'0:14', ratio:'16 / 9',
         poster:'work/lincoln-8.jpg',  src:'work/lincoln-8.mp4' },
       { label:'Barbershop Advertisement',        dur:'0:09', ratio:'16 / 9',
@@ -2753,9 +2755,9 @@
         </button>`).join('');
     }
     function workClient(src) {
-      if (/lincoln|gracie|eva/.test(src)) return 'OSOS Home & Patio';
-      if (/sho-/.test(src)) return 'SHO Wagyu';
-      if (/artist/.test(src)) return 'The Artist Barbershop';
+      if (/lincoln|gracie|eva/.test(src)) return 'Patio Furniture Brand';
+      if (/sho-|steakhouse/.test(src)) return 'Local Steakhouse';
+      if (/artist/.test(src)) return 'Chicago Barbershop';
       if (/golf/.test(src)) return 'Golf Cart Company';
       return '';
     }
