@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fresh video ads every month — HyperImplement</title>
-  <meta name="description" content="AI + 3D video ads for your business, delivered every month. Start with 5 ads in 72 hours for $497. Your first ad is free.">
+  <title>Fresh video ads every month | HyperImplement</title>
+  <meta name="description" content="Realistic 3D video ads for your business, delivered every month. Start with 5 ads in 72 hours for $497. Your first ad is free.">
   <meta name="robots" content="noindex">
-  <meta property="og:title" content="Fresh video ads every month — HyperImplement">
+  <meta property="og:title" content="Fresh video ads every month | HyperImplement">
   <meta property="og:description" content="Start with 5 ads in 72 hours for $497. Your first ad is free.">
-  <meta property="og:image" content="https://hyperimplement.com/og-image.png">
+  <meta property="og:image" content="https://hyperimplement.com/og-home.jpg">
   <link rel="icon" href="../favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,9 @@
         radial-gradient(30% 40% at 12% 10%, rgba(201,56,30,.14), transparent 70%),
         radial-gradient(50% 40% at 50% 100%, rgba(255,179,163,.05), transparent 70%);
     }
+    .wall-pause { background: none; border: 0; padding: 10px 0; cursor: pointer; color: var(--text); font: 600 16px/1.3 inherit; font-family: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+    .wall-pause:hover { color: var(--accent-soft); } .wall-pause:active { opacity: .6; } .wall-pause:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .wall-col .aw-t { width: 100%; }
     .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--s5); align-items: center; }
     .hero h1 { font-size: clamp(38px, 5.6vw, 72px); margin: var(--s2) 0 var(--s3); }
     .hero h1 em { font-style: normal; color: var(--accent); }
@@ -365,23 +368,22 @@
     <a class="logo" href="https://hyperimplement.com/" aria-label="HyperImplement home">
       <img src="../MainLogoTransparent.png" alt="HyperImplement">
     </a>
-    <a class="btn btn-primary" href="#pricing" data-cta="nav">Explore my options <span class="arr">→</span></a>
+    <a class="btn btn-primary" href="/options/?from=ads" data-cta="nav">Explore my options <span class="arr">→</span></a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow rv">AI + 3D video ads · Chicago</p>
       <h1 class="rv d1">Fresh ads for your business. <em>Every month.</em></h1>
-      <p class="lede rv d2">Your ads go stale in weeks. We make new cinematic, UGC-style and 3D video ads for Reels, Stories and Feed. Try 5 ads for $497, or get 20 new ads every month.</p>
+      <p class="lede rv d2">We build your shop, product or service in 3D and turn it into realistic video ads for Reels, Stories and Feed. Try 5 ads for $497, or get 20 new ones every month.</p>
       <div class="ctas rv d3">
-        <a class="btn btn-primary" href="#pricing" data-cta="hero">Explore my options <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="#claim" data-cta="hero-free">Get a free sample ad</a>
+        <a class="btn btn-primary" href="/options/?from=ads" data-cta="hero">Explore my options <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#claim" data-cta="hero-free">Get my first ad free</a>
       </div>
       <p class="fine rv d3">No call needed · <b>Checkout in 1 minute</b> · Month to month, no contract</p>
     </div>
-    <div class="wall rv d2" aria-hidden="true" id="wall"></div>
+    <div class="wall rv d2" data-ad-columns></div>
   </div>
 </header>
 
@@ -392,7 +394,7 @@
     <div class="pain-grid">
       <div class="pain rv"><span class="num">01</span><h3>Ads burn out</h3><p>People scroll past an ad they've already seen. After a few weeks, the same creative stops working.</p></div>
       <div class="pain rv d1"><span class="num">02</span><h3>Shoots are slow and expensive</h3><p>A real photo or video shoot takes weeks to plan and costs thousands. Then you need another one next month.</p></div>
-      <div class="pain rv d2"><span class="num">03</span><h3>"AI ads" look fake</h3><p>Prompt-only AI morphs your logo and changes your product. You need AI speed with real control.</p></div>
+      <div class="pain rv d2"><span class="num">03</span><h3>Cheap ads look fake</h3><p>One-click video tools bend your logo and change your product. People notice, and they stop trusting the ad.</p></div>
     </div>
   </div>
 </section>
@@ -406,14 +408,10 @@
       </div>
       <p class="muted rv d2" style="max-width:380px;">Restaurants, furniture, golf carts, barbershops, holiday lighting, festivals, product brands. Claymation, 3D, cinematic and song ads, in every shape your ads run in.</p>
     </div>
-    <div class="formats rv d2"><span><b>9:16</b> Reels &amp; Stories</span><span><b>1:1</b> Feed</span><span><b>16:9</b> YouTube &amp; web</span><span><b>Video + static</b></span></div>
+    <div class="formats rv d2"><span><b>9:16</b> Reels &amp; Stories</span><span><b>1:1</b> Feed</span><span><b>16:9</b> YouTube &amp; web</span><span><b>Video and still images</b></span></div>
   </div>
-  <div class="marquee" id="marquee" aria-label="Moving wall of video ads we made">
-    <div class="mq-row" id="mq1"></div>
-    <div class="mq-row rev" id="mq2"></div>
-    <div class="mq-row slow" id="mq3"></div>
-  </div>
-  <p class="wrap mq-hint muted">Just a few of the ads we've made. Tap any one to watch it with sound.</p>
+  <div class="aw" data-ad-wall style="margin-top: var(--s5);"></div>
+  <div class="wrap mq-hint muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;"><p>Just a few of the ads we've made. Swipe any row, and tap one to watch it with sound.</p><button class="wall-pause" type="button" data-ad-pause>Pause the wall</button></div>
 </section>
 
 <section class="band">
@@ -421,9 +419,9 @@
     <p class="eyebrow rv">How it works</p>
     <h2 class="rv d1">Pick a plan. Send photos. Get ads.</h2>
     <div class="steps">
-      <div class="step rv"><span class="k">Step 1 · Today</span><h3>Pick a plan</h3><p>Check out in a minute with card, Apple Pay or Klarna. Not sure yet? Ask for a free sample ad first.</p><span class="pill">2 plans</span></div>
-      <div class="step rv d1"><span class="k">Step 2 · 72 hours</span><h3>Send photos, get ads</h3><p>Get 5 ads in 72 hours — cinematic, UGC-style or 3D — sized for Reels, Stories and Feed.</p><span class="pill">$497 one-time</span></div>
-      <div class="step on rv d2"><span class="k">Step 3 · Every month</span><h3>Fresh ads, on repeat</h3><p>We research what's working, then deliver 20 new ads every month — before your old ads burn out.</p><span class="pill">$1,497 / month</span></div>
+      <div class="step rv"><span class="k">Step 1 · Today</span><h3>Pick a plan</h3><p>Check out in a minute with card, Apple Pay or Klarna. Not sure yet? Get your first ad free.</p><span class="pill">2 plans</span></div>
+      <div class="step rv d1"><span class="k">Step 2 · 72 hours</span><h3>Send photos, get ads</h3><p>Phone photos are fine. Near Chicago, we can come scan your space and products in 3D. You get 5 ads within 72 hours of sending photos.</p><span class="pill">$497 one-time</span></div>
+      <div class="step on rv d2"><span class="k">Step 3 · Every month</span><h3>Fresh ads, on repeat</h3><p>We look at what your competitors run, then deliver 20 new ads every month, before your old ones burn out.</p><span class="pill">$1,497 / month</span></div>
     </div>
   </div>
 </section>
@@ -457,11 +455,11 @@
         <div class="price">$1,497 <small>/ month</small></div>
         <p class="per">$75 per ad · 24% less per ad</p>
         <ul>
-          <li><span><b>20 new ads every month</b> (12 video + 8 static)</span></li>
+          <li><span><b>20 new ads every month</b> (12 videos and 8 still images)</span></li>
           <li>Every size: 9:16, 4:5, 1:1 and 16:9</li>
           <li>Monthly research on what your competitors run</li>
           <li>New hooks and angles each month, so ads never go stale</li>
-          <li>Your real logo and product, built in 3D. No AI morphing</li>
+          <li>Your real logo and product, built in 3D so they stay right</li>
           <li>Month to month. No contract</li>
         </ul>
         <a class="btn btn-primary" href="https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01" data-cta="engine" id="engine-btn">Start the Ad Engine <span class="arr">→</span></a>
@@ -479,18 +477,18 @@
   <div class="wrap moat">
     <div>
       <p class="eyebrow rv">Why HyperImplement</p>
-      <h2 class="rv d1">AI speed.<br>3D precision.</h2>
+      <h2 class="rv d1">Built in 3D.<br>Ready in days.</h2>
       <div class="moat-list" style="margin-top: var(--s4);">
         <div class="moat-item rv"><span class="ic">01</span><div><h3>Your exact brand</h3><p>We build your logo and product in 3D first, so colors and shapes never change between ads.</p></div></div>
-        <div class="moat-item rv d1"><span class="ic">02</span><div><h3>Days, not weeks</h3><p>No crew, no location, no reshoots. New ads land in your inbox in 72 hours.</p></div></div>
-        <div class="moat-item rv d2"><span class="ic">03</span><div><h3>A real person</h3><p>You work with Anthony directly. Chicago-based, ex-Salesforce, building with AI every day.</p></div></div>
+        <div class="moat-item rv d1"><span class="ic">02</span><div><h3>Days, not weeks</h3><p>There's no crew to book and nothing to reshoot. New ads land in your inbox 72 hours after you send photos.</p></div></div>
+        <div class="moat-item rv d2"><span class="ic">03</span><div><h3>A real person</h3><p>You work with Anthony directly, from the first message to the finished ad. He's based in Chicago and used to work at Salesforce.</p></div></div>
       </div>
     </div>
     <div class="stat rv d1">
       <video data-src="../work/bear/bear-1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="eyebrow">Greek Fest · AI mascot campaign</span>
+      <span class="eyebrow">Greek festival, animated bear campaign</span>
       <div class="big">~5,000</div>
-      <p>people showed up — with <b>$0 in ad spend</b>.</p>
+      <p>people showed up, with <b>$0 in ad spend</b>.</p>
     </div>
   </div>
 </section>
@@ -500,14 +498,14 @@
     <p class="eyebrow rv">Questions</p>
     <h2 class="rv d1">Quick answers.</h2>
     <div class="faq">
-      <details><summary>What do I need to send you?</summary><p>One or two photos of your product, food or shop, plus your logo if you have it. Phone photos are fine — that's the point.</p></details>
+      <details><summary>What do I need to send you?</summary><p>One or two photos of your product, food or shop, plus your logo if you have it. Phone photos are fine. If you're near Chicago, we can also come scan your space in 3D.</p></details>
       <details><summary>Which plan should I pick?</summary><p>Starter if you want to test us with one batch. Ad Engine if you run ads every month: you get 4× the ads for 3× the price, and they never go stale.</p></details>
       <details><summary>Can I cancel the Ad Engine?</summary><p>Yes. It's month to month with no contract. Cancel anytime in your <a href="https://billing.stripe.com/p/login/6oU9AU3kbgUC8npfbzfrW00" style="color:var(--accent-soft)">billing portal</a> and it stops at the end of the month you paid for.</p></details>
-      <details><summary>Can I get a free sample first?</summary><p>Yes. Fill in the form below and we'll make one ad from your real product, free. No card, no call.</p></details>
-      <details><summary>Will it look like AI slop?</summary><p>No. We lock your real logo and product in 3D first, then use AI for the scene. Nothing morphs.</p></details>
+      <details><summary>Can I try one first?</summary><p>Yes. Your first ad is free. Fill in the form below and we'll make it from your own shop, product or service. You don't need a card.</p></details>
+      <details><summary>Will it look fake?</summary><p>That's why we start in 3D. Your real sign, product and room are modeled first, so they stay accurate. AI helps with the scene around them, and we check every ad before you see it.</p></details>
       <details><summary>What if I want the monthly plan later?</summary><p>Upgrade within 14 days of your Starter Pack and the $497 you paid comes off your first month. Your thank-you page has the link.</p></details>
-      <details><summary>Do you run the ads too?</summary><p>We focus on the creative. If you want us to manage your Meta or Google campaigns as well, just ask.</p></details>
-      <details><summary>What kinds of businesses do you work with?</summary><p>Restaurants, local services, clinics and product brands — anyone who needs fresh video ads every month.</p></details>
+      <details><summary>Can you run the ads or post them too?</summary><p>Yes. We can run your Meta and Google ads, post for you every day and manage your social accounts. It depends on what you need, so <a href="/options/?from=ads&amp;pick=other" style="color:var(--accent-soft)">ask us for a price</a>.</p></details>
+      <details><summary>What kinds of businesses do you work with?</summary><p>Restaurants, salons, clinics, shops, home services, events and product brands. If you have something to sell, we can probably show it.</p></details>
     </div>
   </div>
 </section>
@@ -516,11 +514,11 @@
   <div class="wrap claim">
     <div>
       <p class="eyebrow">Not ready to buy?</p>
-      <h2 class="rv d1">Get a free sample ad.</h2>
-      <p class="muted" style="margin-top: var(--s2);">Tell us about your business. We'll make one ad from your own product or shop and send it within about 48 hours.</p>
+      <h2 class="rv d1">Get your first ad free.</h2>
+      <p class="muted" style="margin-top: var(--s2);">Tell us about your business. We'll make one ad from your own shop, product or service, about 48 hours after you send photos.</p>
       <ul class="points">
-        <li><b>01</b> No card, no call</li>
-        <li class="rv d1"><b>02</b> Made from your real product</li>
+        <li><b>01</b> No card needed</li>
+        <li class="rv d1"><b>02</b> Made from your real business</li>
         <li class="rv d2"><b>03</b> Yours to keep and post</li>
       </ul>
     </div>
@@ -531,7 +529,7 @@
       </div>
       <div class="row">
         <label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
       </div>
       <label>Website or Instagram<input name="website" maxlength="200" placeholder="yourbusiness.com or @handle"></label>
       <label>What kind of business?
@@ -539,7 +537,7 @@
           <option>Restaurant / food</option>
           <option>Local service (barber, salon, gym…)</option>
           <option>Clinic / med spa / wellness</option>
-          <option>Product brand / e-commerce</option>
+          <option>Product brand or shop</option>
           <option>Real estate / home</option>
           <option>Other</option>
         </select>
@@ -547,26 +545,15 @@
       <label>Anything we should know? (optional)<textarea name="notes" maxlength="1000" placeholder="What you sell, a promo you're running, the vibe you want…"></textarea></label>
       <input class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-msg" id="form-msg" role="alert"></div>
-      <button class="btn btn-primary" type="submit">Send me my free ad <span class="arr">→</span></button>
-      <p class="muted" style="font-size:13px; text-align:center;">We'll email you the ad and a link to upload your photos.</p>
+      <button class="btn btn-primary" type="submit">Get my first ad free <span class="arr">→</span></button>
+      <p class="muted" style="font-size:13px; text-align:center;">We'll email you to ask for a few photos, then send your finished ad.</p>
     </form>
     <div class="done" id="form-done" role="status">
-      <h3>You're in. 🎬</h3>
-      <p class="muted">Check your inbox — we'll ask for your photos and send your free ad within about 48 hours.</p>
+      <h3>You're in. Next, your photos.</h3>
+      <p class="muted">Check your email. We'll ask for a few photos, then make your ad in about 48 hours.</p>
     </div>
   </div>
 </section>
-
-<dialog class="player" id="player" aria-label="Watch ad">
-  <div class="player-box">
-    <video controls playsinline></video>
-    <div class="player-bar">
-      <span class="player-title"></span>
-      <a class="btn btn-primary player-cta" href="#pricing">Get ads like this <span class="arr">→</span></a>
-    </div>
-  </div>
-  <button class="player-close" type="button" aria-label="Close">×</button>
-</dialog>
 
 <footer>
   <div class="wrap">
@@ -575,8 +562,9 @@
   </div>
 </footer>
 
-<a class="btn btn-primary mobile-cta" href="#pricing" data-cta="mobile-sticky">Explore my options <span class="arr">→</span></a>
+<a class="btn btn-primary mobile-cta" href="#claim" data-cta="mobile-sticky">Get my first ad free <span class="arr">→</span></a>
 
+<script src="/ad-wall.js"></script>
 <script>
   // ---- Config ---------------------------------------------------------------
   // Leads go to the same GoHighLevel inbound webhook as the main site.
@@ -591,116 +579,6 @@
   const ENGINE_CHECKOUT_URL = 'https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01';
 
   // Every ad we show. [id, preview loop, poster, full video, shape, label, top-pick rank or 0]
-  // Old site clips live in ../work/, new ones in ../work/ads/. Rank = my best-to-worst pick (1 = best).
-  const W = '../work/', A = '../work/ads/';
-  const ad = (id, prev, poster, full, ratio, label, rank) => ({ id, prev, poster, full, ratio, label, rank });
-  const N = (slug, ratio, label, rank = 0) => ad(slug, A + slug + '-prev.mp4?v=2', A + slug + '.jpg?v=2', A + slug + '.mp4', ratio, label, rank);
-  const O = (slug, ratio, label, rank = 0) => ad(slug, W + 'prev-' + slug + '.mp4', W + slug + '.jpg', W + slug + '.mp4', ratio, label, rank);
-  const ADS = {
-    coke: O('coke-viral', 'r43', 'Movie-style ad · 5M views', 1),
-    boteroCarpet: N('botero-carpet', 'r916', 'Golf carts · red carpet', 2),
-    lgHoliday: N('lg-holiday', 'r916', 'Apparel · claymation story', 3),
-    peakElf: N('peak-elf', 'r169', 'Holiday lighting · animated', 4),
-    neuro: N('neuro-sloth', 'r916', 'Gum brand · song ad (spec)', 5),
-    vfxRig: N('vfx-rig', 'r916', 'Film-set VFX', 6),
-    lgHill: N('lg-overthehill', 'r916', 'Apparel · country song ad', 7),
-    bearFlame: N('bear-flame', 'r169', 'Festival mascot', 8),
-    sho1: O('sho-1', 'r916', 'Restaurant · cinematic', 9),
-    steakhouseTasting: O('steakhouse-tasting', 'r916', 'Restaurant · tasting menu swoop-in'),
-    chichiPack: N('chichi-pack', 'r916', 'Snack brand · product', 10),
-    lgMike: N('lg-mikewaslate', 'r916', 'Apparel · claymation', 11),
-    artistCut: N('artist-cut', 'r11', 'Barbershop · in the chair', 12),
-    vfxHouse: N('vfx-house', 'r916', 'Film-set VFX'),
-    boteroDetail: N('botero-detail', 'r916', 'Golf carts · product detail'),
-    boteroAvatar: N('botero-avatar', 'r916', 'Golf carts · 3D character'),
-    perfume: N('perfume', 'r916', 'Fragrance · product'),
-    peakWindow: N('peak-window', 'r169', 'Holiday lighting · story'),
-    peakTalk: N('peak-talk', 'r916', 'Holiday lighting · spokesperson'),
-    relHost: N('relentless-host', 'r916', 'Barbershop · cartoon host'),
-    relTour: N('relentless-tour', 'r169', 'Barbershop · shop tour'),
-    artistChairs: N('artist-chairs', 'r916', 'Barbershop · brand reveal'),
-    bearDance: N('bear-dance', 'r169', 'Festival mascot'),
-    bearDream: N('bear-dream', 'r169', 'Festival · sponsor ad'),
-    bearBaklava: N('bear-baklava', 'r11', 'Festival · sponsor ad'),
-    bearSalad: N('bear-salad', 'r11', 'Festival mascot'),
-    chichiOats: N('chichi-oats', 'r916', 'Snack brand · UGC style'),
-    golf4: O('golf-4', 'r169', 'Golf carts · cinematic'),
-    golf5: O('golf-5', 'r169', 'Golf carts · impossible scene'),
-    artist2: O('artist-2', 'r169', 'Barbershop · brand ad'),
-    artist3: O('artist-3', 'r916', 'Barbershop · vertical'),
-    shoJuly1: O('sho-july-1', 'r11', 'Restaurant · monthly refresh'),
-    shoJuly2: O('sho-july-2', 'r916', 'Restaurant · monthly refresh'),
-    lincoln2: O('lincoln-2', 'r11', 'Furniture · lifestyle'),
-    lincoln7: O('lincoln-7', 'r916', 'Furniture · vertical'),
-    lincoln8: O('lincoln-8', 'r169', 'Furniture · lifestyle'),
-    lincoln11: O('lincoln-11', 'r11', 'Furniture · product'),
-    gracie5: O('gracie-5', 'r169', 'Furniture · lifestyle'),
-    eva2: O('eva-2', 'r169', 'Furniture · lifestyle'),
-    osHeist: N('osos-heist', 'r916', 'Furniture · comedy price ad'),
-    osGolden: N('osos-golden', 'r169', 'Furniture · golden hour story'),
-    osDinner: N('osos-dinner', 'r916', 'Furniture · dinner party'),
-    osFabric: N('osos-fabric', 'r43', 'Furniture · fabric close-up'),
-    osSummer: N('osos-summer', 'r916', 'Furniture · summer sale'),
-    osParty: N('osos-party', 'r11', 'Furniture · backyard party'),
-    osDelivery: N('osos-delivery', 'r11', 'Furniture · same-day delivery'),
-    osSunset: N('osos-sunset', 'r43', 'Furniture · sunset product'),
-    osUgc: N('osos-ugc', 'r916', 'Furniture · selfie UGC'),
-    osCamera: N('osos-camera', 'r11', 'Furniture · lifestyle'),
-    osLounge: N('osos-lounge', 'r916', 'Furniture · lounge UGC'),
-    osStudio: N('osos-studio', 'r11', 'Furniture · studio detail')
-  };
-  // Three rows. Top picks lead each row; the rest are mixed so the same client never sits side by side.
-  const ROWS = [
-    ['coke', 'lgHoliday', 'osHeist', 'vfxRig', 'chichiPack', 'osGolden', 'artistCut', 'boteroDetail', 'lincoln8', 'peakTalk', 'bearDream', 'osDinner', 'shoJuly2', 'perfume', 'gracie5', 'relHost', 'osFabric'],
-    ['boteroCarpet', 'peakElf', 'osSummer', 'lgHill', 'sho1', 'osParty', 'bearBaklava', 'vfxHouse', 'artist2', 'lincoln7', 'golf5', 'osDelivery', 'chichiOats', 'osSunset', 'shoJuly1', 'eva2'],
-    ['neuro', 'bearFlame', 'osUgc', 'lgMike', 'golf4', 'osCamera', 'steakhouseTasting', 'relTour', 'artist3', 'lincoln11', 'peakWindow', 'boteroAvatar', 'bearSalad', 'lincoln2', 'bearDance', 'osLounge', 'artistChairs', 'osStudio']
-  ];
-  const HERO = [['boteroCarpet', 'lgHoliday', 'sho1', 'vfxRig', 'chichiPack', 'artistCut'], ['neuro', 'coke', 'lgHill', 'bearBaklava', 'peakTalk', 'lincoln11']];
-
-  const tile = (key, opts = {}) => {
-    const a = ADS[key];
-    const d = document.createElement('button'); d.type = 'button'; d.className = 'tile ' + a.ratio; d.dataset.ad = key;
-    d.setAttribute('aria-label', 'Play ad: ' + a.label);
-    if (opts.hidden) { d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); }
-    d.innerHTML = '<video data-src="' + a.prev + '" poster="' + a.poster + '" muted loop playsinline preload="none"></video>' +
-      (a.rank && a.rank <= 6 ? '<span class="pick">Top pick</span>' : '') +
-      '<span class="tag">' + a.label + '</span><span class="play" aria-hidden="true"></span>';
-    return d;
-  };
-  (function () {
-    const wall = document.getElementById('wall'); if (!wall) return;
-    HERO.forEach((list, ci) => {
-      const col = document.createElement('div'); col.className = 'wall-col' + (ci ? ' down' : '');
-      [...list, ...list].forEach((k, i) => col.appendChild(tile(k, { hidden: i >= list.length })));
-      wall.appendChild(col);
-    });
-  })();
-  (function () {
-    ['mq1', 'mq2', 'mq3'].forEach((id, ri) => {
-      const row = document.getElementById(id); if (!row) return;
-      [...ROWS[ri], ...ROWS[ri]].forEach((k, i) => row.appendChild(tile(k, { hidden: i >= ROWS[ri].length })));
-    });
-  })();
-
-  // Click any ad: watch the full version with sound.
-  (function () {
-    const dlg = document.getElementById('player'); if (!dlg) return;
-    const v = dlg.querySelector('video'), t = dlg.querySelector('.player-title');
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-ad]'); if (!b) return;
-      const a = ADS[b.dataset.ad];
-      v.className = a.ratio; v.poster = a.poster; v.src = a.full; v.muted = false;
-      t.textContent = a.label;
-      dlg.showModal(); v.play().catch(() => {});
-      track('view_item', { item_name: a.label }, 'ViewContent', { content_name: a.label, content_type: 'ad_example' });
-    });
-    const close = () => { v.pause(); v.removeAttribute('src'); v.load(); if (dlg.open) dlg.close(); };
-    dlg.querySelector('.player-close').addEventListener('click', close);
-    dlg.querySelector('.player-cta').addEventListener('click', close);
-    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', () => { v.pause(); });
-  })();
-  // ---------------------------------------------------------------------------
 
   function track(gaName, gaParams, pixelName, pixelParams, custom) {
     try { if (typeof gtag === 'function') gtag('event', gaName, gaParams || {}); } catch (e) {}
@@ -739,7 +617,7 @@
     if (e.isIntersecting) { if (v.dataset.src && !v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
     else v.pause();
   }), { threshold: .25 });
-  document.querySelectorAll('video').forEach(v => vio.observe(v));
+  document.querySelectorAll('.stat video').forEach(v => vio.observe(v));
 
   // Lead form
   const form = document.getElementById('lead-form');
@@ -751,8 +629,8 @@
     if (form.company_url.value || Date.now() - loadedAt < 3000) return; // honeypot + too-fast bot
     const name = form.name.value.trim(), email = form.email.value.trim(), business = form.business.value.trim();
     const phone = form.phone.value.trim();
-    if (!name || !business || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || phone.replace(/\D/g, '').length < 10) {
-      msg.className = 'form-msg err'; msg.textContent = 'Please add your name, business name, a valid email and a phone number.'; return;
+    if (!name || !business || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      msg.className = 'form-msg err'; msg.textContent = 'Please add your name, business name and a working email.'; return;
     }
     const parts = name.split(/\s+/);
     const payload = {
