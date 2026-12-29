@@ -95,7 +95,7 @@ const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),f
 const T=(e,p,px)=>{try{gtag('event','options_'+e,Object.assign({from},p))}catch(_){}try{px&&fbq('track',px[0],px[1])}catch(_){}};
 const made=q.get('made')==='1'&&/^[a-z]+$/.test(from);
 const free=(n,h,l,b,u)=>{$('free-name').textContent=n;$('free-hint').textContent=h;$('free-list').replaceChildren(...l.map(t=>Object.assign(document.createElement('li'),{textContent:t})));$('free-btn').textContent=b;$('free-btn').href=u};
-if(made)free('The video I already made you','Your finished ad, no cost.',['The full-quality file, sent to you','Yours to keep and post','Nothing to sign up for'],'Send me the video','/'+from+'/#claim');
+if(made)free('The ad I already made you','Finished, and already yours.',['Full HD, ready for Reels and Stories','Yours to keep and post','Nothing to sign up for'],'Download my ad','/'+from+'/');
 else if(from==='real-estate')free('Try one listing first','See the work before you spend anything.',['3 enhanced photos of one listing','A 3D tour from the same listing','Yours to use either way'],'Get my 3 free photos','/real-estate/#claim');
 if(from==='real-estate')$('other-hint').textContent='A cinematic tour, a full photo set, or help picking.';
 $('time').href+='&utm_campaign='+encodeURIComponent(from);
