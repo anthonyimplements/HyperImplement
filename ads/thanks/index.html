@@ -42,38 +42,31 @@
   })();
   </script>
   <style>
-    :root { --accent:#F95B3D; --accent-soft:#FFB3A3; --bg:#0D0D0D; --surface:#1A1A1A; --line:rgba(255,255,255,.09); --text:#F5F5F5; --muted:rgba(245,245,245,.62); --spring:cubic-bezier(.2,.9,.25,1.15); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'IBM Plex Sans',sans-serif; line-height:1.7; min-height:100vh; display:grid; place-items:center; padding:40px 24px;
-      background-image: radial-gradient(40% 40% at 80% 10%, rgba(249,91,61,.18), transparent 70%), radial-gradient(30% 40% at 10% 90%, rgba(201,56,30,.12), transparent 70%); }
-    main { width:min(620px,100%); }
-    .eyebrow { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
-    h1 { font-family:'Unbounded',sans-serif; font-size:clamp(34px,6vw,52px); letter-spacing:-0.03em; line-height:1.05; margin:16px 0 20px; }
-    .lede { color:var(--muted); font-size:18px; }
-    ol { list-style:none; margin:40px 0; display:grid; gap:16px; counter-reset:s; }
-    li { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px; display:grid; grid-template-columns:36px 1fr; gap:14px;
-      box-shadow:0 20px 40px -30px rgba(0,0,0,.9); }
-    li::before { counter-increment:s; content:counter(s); width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:rgba(249,91,61,.14); color:var(--accent); font-family:'IBM Plex Mono',monospace; }
-    li b { font-family:'Unbounded',sans-serif; font-weight:600; font-size:16px; display:block; margin-bottom:2px; }
-    li span { color:var(--muted); font-size:15px; }
-    .btn { display:inline-flex; gap:10px; align-items:center; padding:16px 26px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-family:'Unbounded',sans-serif; font-weight:600; font-size:15px;
-      box-shadow:0 10px 30px -8px rgba(249,91,61,.55); transition:transform .35s var(--spring); }
-    .btn:hover { transform:translateY(-2px); } .btn:active { transform:translateY(1px) scale(.98); }
-    .btn:focus-visible, a:focus-visible { outline:2px solid var(--accent-soft); outline-offset:3px; }
-    .credit { margin-top:28px; font-size:14px; color:var(--accent-soft); border:1px dashed rgba(249,91,61,.35); border-radius:12px; padding:12px 16px; }
-    li a { color:var(--accent-soft); }
-    .upgrade { margin-top:28px; border:1px solid rgba(249,91,61,.4); border-radius:20px; padding:24px; background:radial-gradient(80% 80% at 100% 0%, rgba(249,91,61,.14), transparent 60%), var(--surface); }
-    .upgrade b { font-family:'Unbounded',sans-serif; font-weight:600; font-size:18px; display:block; margin-bottom:6px; }
-    .upgrade p { color:var(--muted); font-size:15px; margin-bottom:18px; }
-    .upgrade .btn { background:transparent; border:1px solid var(--accent); box-shadow:none; }
-    [hidden] { display:none !important; }
-    .small { margin-top:24px; font-size:14px; color:var(--muted); }
-    .small a { color:var(--text); }
+    :root{--ink:#0d0d0d;--soft:#525252;--line:#d9d6d1;--accent:#f95b3d;--accent-dark:#c93f21;--text:#fff;--spring:cubic-bezier(.2,.9,.25,1.15)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#fff;color:var(--ink);font:400 18px/1.65 'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+    main{width:min(760px,100% - 40px);margin:0 auto;padding:22px 0 72px}
+    main>a:first-child img{display:block;width:190px;height:auto}
+    h1,li b,.upgrade b{font-family:'Unbounded',sans-serif;letter-spacing:-.03em}
+    h1{font-size:clamp(30px,7.4vw,50px);line-height:1.1;font-weight:700;margin-top:34px;text-wrap:balance}
+    .lede{margin-top:18px;color:var(--soft);max-width:56ch}
+    ol{list-style:none;margin:34px 0;counter-reset:s}
+    li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:8px;padding:20px 0;border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}
+    li::before{content:counter(s) ".";font:600 18px/1.4 'Unbounded',sans-serif;color:var(--accent-dark)}
+    li b{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-bottom:6px}li span{color:var(--soft)}
+    a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent)}a:hover{color:var(--accent-dark)}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+    .btn{display:inline-block;background:var(--accent-dark);color:#fff;border-radius:8px;padding:17px 28px;font:600 17px/1.3 'IBM Plex Sans',sans-serif;text-decoration:none;text-align:center;transition:transform .2s var(--spring)}
+    .btn:hover{color:#fff;transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+    .upgrade{margin-top:40px;padding:clamp(24px,4vw,38px);border-radius:14px;background:#0f0c0b;color:#f7f2ee}
+    .upgrade b{display:block;font-size:22px;line-height:1.25;font-weight:600;margin-bottom:10px}.upgrade p{color:#c9beb6;margin-bottom:22px}
+    [hidden]{display:none!important}.small{margin-top:28px;font-size:16px}
+    @media(max-width:560px){.btn{display:block}}@media(prefers-reduced-motion:reduce){.btn{transition:none}}
   </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Payment received</p>
+  <a href="/"><img src="/assets/logo-nav.png" width="900" height="171" alt="HyperImplement home"></a>
   <h1 id="title">You're in. Let's make your ads.</h1>
   <p class="lede" id="lede">Thanks for grabbing the Starter Pack. Your receipt is on its way from Stripe. Here's what happens next:</p>
   <ol>
@@ -81,13 +74,13 @@
     <li><div><b id="kick-t">Quick kickoff (optional)</b><span id="kick-d">15 minutes to pick the style: cinematic, 3D or phone-style. Skip it and we'll choose what fits your brand.</span></div></li>
     <li><div><b id="del-t">5 ads in 72 hours</b><span id="del-d">Delivered in 9:16, 4:5 and 1:1, ready for Reels, Stories and Feed.</span></div></li>
   </ol>
-  <a class="btn" id="kick-btn" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-thanks&amp;utm_campaign=starter-kickoff">Pick my kickoff time <span>→</span></a>
+  <a class="btn" id="kick-btn" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-thanks&amp;utm_campaign=starter-kickoff">Pick my kickoff time</a>
   <div class="upgrade" id="upgrade">
     <b>Want 20 fresh ads every month?</b>
     <p>Upgrade to the Ad Engine within 14 days and your $497 comes off month one: <strong style="color:var(--text)">$1,000 for your first 20 ads</strong>, then $1,497 a month. Cancel anytime.</p>
-    <a class="btn" href="https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01?prefilled_promo_code=STARTER497&amp;client_reference_id=starter-upgrade">Upgrade with my $497 credit <span>→</span></a>
+    <a class="btn" href="https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01?prefilled_promo_code=STARTER497&amp;client_reference_id=starter-upgrade">Upgrade with my $497 credit</a>
   </div>
-  <p class="small"><a href="../">← Back to the page</a></p>
+  <p class="small"><a href="../">Back to the page</a></p>
 </main>
 <script>
   if (new URLSearchParams(location.search).get('plan') === 'engine') {
