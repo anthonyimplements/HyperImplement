@@ -365,7 +365,7 @@
     <a class="logo" href="https://hyperimplement.com/" aria-label="HyperImplement home">
       <img src="../MainLogoTransparent.png" alt="HyperImplement">
     </a>
-    <a class="btn btn-primary" href="#pricing" data-cta="nav">See plans <span class="arr">→</span></a>
+    <a class="btn btn-primary" href="#pricing" data-cta="nav">Explore my options <span class="arr">→</span></a>
   </div>
 </nav>
 
@@ -376,7 +376,7 @@
       <h1 class="rv d1">Fresh ads for your business. <em>Every month.</em></h1>
       <p class="lede rv d2">Your ads go stale in weeks. We make new cinematic, UGC-style and 3D video ads for Reels, Stories and Feed. Try 5 ads for $497, or get 20 new ads every month.</p>
       <div class="ctas rv d3">
-        <a class="btn btn-primary" href="#pricing" data-cta="hero">See the 2 plans <span class="arr">→</span></a>
+        <a class="btn btn-primary" href="#pricing" data-cta="hero">Explore my options <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="#claim" data-cta="hero-free">Get a free sample ad</a>
       </div>
       <p class="fine rv d3">No call needed · <b>Checkout in 1 minute</b> · Month to month, no contract</p>
@@ -464,8 +464,8 @@
           <li>Your real logo and product, built in 3D. No AI morphing</li>
           <li>Month to month. No contract</li>
         </ul>
-        <a class="btn btn-primary" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-landing&amp;utm_campaign=ad-engine" data-cta="engine" id="engine-btn">Start the Ad Engine <span class="arr">→</span></a>
-        <p class="sub">Want to talk first? <a href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=ads-landing&amp;utm_campaign=ad-engine" data-cta="retainer-call">Book a quick call</a></p>
+        <a class="btn btn-primary" href="https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01" data-cta="engine" id="engine-btn">Start the Ad Engine <span class="arr">→</span></a>
+        <p class="sub">Not sure which one fits? <a href="/options/?from=ads&amp;pick=other" data-cta="ask">Ask me</a></p>
       </div>
     </div>
     <div class="math rv">
@@ -506,7 +506,7 @@
       <details><summary>Can I get a free sample first?</summary><p>Yes. Fill in the form below and we'll make one ad from your real product, free. No card, no call.</p></details>
       <details><summary>Will it look like AI slop?</summary><p>No. We lock your real logo and product in 3D first, then use AI for the scene. Nothing morphs.</p></details>
       <details><summary>What if I want the monthly plan later?</summary><p>Upgrade within 14 days of your Starter Pack and the $497 you paid comes off your first month. Your thank-you page has the link.</p></details>
-      <details><summary>Do you run the ads too?</summary><p>We focus on the creative. If you want us to manage your Meta or Google campaigns as well, ask on the call.</p></details>
+      <details><summary>Do you run the ads too?</summary><p>We focus on the creative. If you want us to manage your Meta or Google campaigns as well, just ask.</p></details>
       <details><summary>What kinds of businesses do you work with?</summary><p>Restaurants, local services, clinics and product brands — anyone who needs fresh video ads every month.</p></details>
     </div>
   </div>
@@ -575,7 +575,7 @@
   </div>
 </footer>
 
-<a class="btn btn-primary mobile-cta" href="#pricing" data-cta="mobile-sticky">See the 2 plans <span class="arr">→</span></a>
+<a class="btn btn-primary mobile-cta" href="#pricing" data-cta="mobile-sticky">Explore my options <span class="arr">→</span></a>
 
 <script>
   // ---- Config ---------------------------------------------------------------
@@ -718,8 +718,8 @@
     b.addEventListener('click', () => track('begin_checkout', { value, currency: 'USD', items: [{ item_name: name, price: value }] },
       'InitiateCheckout', { value, currency: 'USD', content_name: name }));
   });
-  document.querySelectorAll('[data-cta="retainer-call"]').forEach(a =>
-    a.addEventListener('click', () => track('retainer_call_click', {}, 'Schedule', {})));
+  document.querySelectorAll('[data-cta="hero"],[data-cta="nav"],[data-cta="mobile-sticky"],[data-cta="ask"]').forEach(a =>
+    a.addEventListener('click', () => track('explore_options_click', { place: a.dataset.cta }, 'ExploreOptions', {}, true)));
 
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });

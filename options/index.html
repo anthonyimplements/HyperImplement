@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your options | HyperImplement</title>
+<meta name="description" content="See what HyperImplement can make for your business and what each option costs.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Your options, with prices">
+<meta property="og:description" content="See what I can make for your business and what each option costs.">
+<meta property="og:image" content="https://hyperimplement.com/og-image.png">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DW4LEG1DV7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DW4LEG1DV7');</script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4414445518827759');fbq('track','PageView');
+</script>
+<style>
+:root{--bg:#fff;--surface:#f6f5f3;--ink:#0d0d0d;--soft:#525252;--line:#d9d6d1;--accent:#f95b3d;--accent-dark:#c93f21;--spring:cubic-bezier(.2,.9,.25,1.15)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.in{width:min(760px,100% - 40px);margin-inline:auto}
+header{padding:22px 0}header img{display:block;width:190px;height:auto}
+h1,h2,.name,.price{font-family:'Unbounded',sans-serif;letter-spacing:-.03em}
+h1{font-size:clamp(30px,7.4vw,50px);line-height:1.1;font-weight:700;margin-top:28px;text-wrap:balance}
+.lede{margin:18px 0 34px;color:var(--soft);max-width:52ch}
+a{color:inherit}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:baseline;padding:24px 0;transition:opacity .2s}
+summary::-webkit-details-marker{display:none}
+.name{font-size:clamp(18px,4.8vw,23px);font-weight:600;line-height:1.25}
+.price{font-size:clamp(15px,4vw,19px);font-weight:600;white-space:nowrap}
+.hint{grid-column:1/-1;color:var(--soft)}
+summary:hover .name,details[open] .name{color:var(--accent-dark)}summary:active{opacity:.6}
+.more{padding:0 0 34px}.more>*+*{margin-top:18px}
+.more img{display:block;width:100%;height:auto;border-radius:6px}
+.more ul{padding:0;list-style:none;display:grid;gap:8px}.more li{padding-left:18px;position:relative}
+.more li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;border-radius:8px;padding:16px 26px;font:600 17px/1.3 'IBM Plex Sans',sans-serif;text-decoration:none;text-align:center;transition:transform .2s var(--spring),opacity .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6}
+.link{background:none;border:0;padding:10px 0;font:500 17px/1.3 'IBM Plex Sans',sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent);cursor:pointer}
+.link:hover{color:var(--accent-dark)}.link:active{opacity:.6}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.more .cap{margin-top:8px}.small{font-size:15px;color:var(--soft)}
+form{display:grid;gap:16px}label{display:block;font-weight:500}
+input,textarea{display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #8c8781;border-radius:8px;background:#fff;color:var(--ink);font:400 17px/1.4 'IBM Plex Sans',sans-serif}
+textarea{min-height:104px;resize:vertical}.hp{position:absolute;left:-9999px}.msg{color:#a62a10;min-height:1.6em}
+#sent{display:none}#sent h2{font-size:24px;line-height:1.2}#sent:focus{outline:0}
+.end{margin:38px 0 72px}
+@media(max-width:560px){.act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,summary{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="/"><img src="/assets/logo-nav.png" width="900" height="171" alt="HyperImplement home"></a></div></header>
+<main class="in">
+<h1>What would help you most right now?</h1>
+<p class="lede">Tap one to see what you get. The prices are right here, and nothing starts until you say so.</p>
+
+<details name="opt" id="free"><summary><span class="name" id="free-name">Try one ad first</span><span class="price">Free</span><span class="hint" id="free-hint">See the work before you spend anything.</span></summary>
+<div class="more"><ul id="free-list"><li>One ad made from your real product or shop</li><li>Sent to you within about 48 hours</li><li>Yours to keep and post</li></ul>
+<div class="act"><a class="btn" id="free-btn" href="/ads/#claim">Get my free ad</a></div></div></details>
+
+<details name="opt" id="starter"><summary><span class="name">A few ads to run now</span><span class="price">$497 once</span><span class="hint">Five finished video ads, one payment.</span></summary>
+<div class="more"><img src="five.jpg" width="1156" height="391" alt="Five vertical ads made by HyperImplement: a golf cart, a claymation story, a steak restaurant, a snack brand and a furniture store" loading="lazy"><p class="small cap">Five ads I've made for different businesses.</p>
+<ul><li>5 finished video ads, about $99 each</li><li>Ready 72 hours after you send photos. Phone photos are fine</li><li>Sized for Reels, Stories and Feed</li><li>If you go monthly within 14 days, the $497 comes off your first month</li></ul>
+<div class="act"><a class="btn" data-pay="starter" href="https://buy.stripe.com/6oU9AU3kbgUC8npfbzfrW00">Get 5 ads for $497</a><button class="link" type="button" data-ask="5 ads for $497">Ask a question first</button></div></div></details>
+
+<details name="opt" id="monthly"><summary><span class="name">New ads every month</span><span class="price">$1,497 a month</span><span class="hint">Twenty fresh ads, so people don't get tired of the same one.</span></summary>
+<div class="more"><img src="twenty.jpg" width="1172" height="400" alt="Twenty small ads side by side, to show how much one month is" loading="lazy"><p class="small cap">This is what twenty looks like. Yours would all be for your business.</p>
+<ul><li>20 new ads every month: 12 video and 8 static</li><li>A monthly look at what your competitors run</li><li>Your real logo and product, built in 3D so they stay right</li><li>Month to month. Cancel anytime</li></ul>
+<div class="act"><a class="btn" data-pay="monthly" href="https://buy.stripe.com/8x29AUf2T47Q1Z1aVjfrW01">Start monthly ads</a><button class="link" type="button" data-ask="20 ads a month for $1,497">Ask a question first</button></div></div></details>
+
+<details name="opt" id="other"><summary><span class="name">Something else, or not sure yet</span><span class="price">Just ask</span><span class="hint" id="other-hint">A website, daily posting, or help picking.</span></summary>
+<div class="more"><div id="ask"><p id="ask-line">Tell me what you're after. I'll write back with what I'd do and what it costs.</p>
+<form id="f" novalidate style="margin-top:18px">
+<label>What would you like more of?<textarea name="message" maxlength="1000" placeholder="More bookings on weekdays, better photos, a new website…"></textarea></label>
+<label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+<label>Phone, if you'd rather get a text (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+<label>Business name or website (optional)<input name="business" autocomplete="organization" maxlength="160"></label>
+<input class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" id="msg" role="alert"></p><button class="btn">Send me my options</button></form></div>
+<div id="sent" role="status" tabindex="-1"><h2>Got it. I'll write back myself.</h2><p style="margin-top:10px">Look for an email from Anthony.</p></div>
+<noscript><p>This form needs JavaScript. Email <a href="mailto:anthonyscollins21@gmail.com">anthonyscollins21@gmail.com</a> and I'll write back.</p></noscript></div></details>
+
+<p class="end small">I'm Anthony. I make these in Chicago and you deal with me directly. <a data-e="work" href="/ads/#work">See ads I've made</a>, or if talking is easier, <a data-e="pick_time" id="time" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=options">pick a time that suits you</a>.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),from=(q.get('from')||'direct').replace(/[^a-z0-9-]/gi,'').slice(0,40);
+const T=(e,p,px)=>{try{gtag('event','options_'+e,Object.assign({from},p))}catch(_){}try{px&&fbq('track',px[0],px[1])}catch(_){}};
+const made=q.get('made')==='1'&&/^[a-z]+$/.test(from);
+const free=(n,h,l,b,u)=>{$('free-name').textContent=n;$('free-hint').textContent=h;$('free-list').replaceChildren(...l.map(t=>Object.assign(document.createElement('li'),{textContent:t})));$('free-btn').textContent=b;$('free-btn').href=u};
+if(made)free('The video I already made you','Your finished ad, no cost.',['The full-quality file, sent to you','Yours to keep and post','Nothing to sign up for'],'Send me the video','/'+from+'/#claim');
+else if(from==='real-estate')free('Try one listing first','See the work before you spend anything.',['3 enhanced photos of one listing','A 3D tour from the same listing','Yours to use either way'],'Get my 3 free photos','/real-estate/#claim');
+if(from==='real-estate')$('other-hint').textContent='A cinematic tour, a full photo set, or help picking.';
+$('time').href+='&utm_campaign='+encodeURIComponent(from);
+document.querySelectorAll('[data-pay]').forEach(a=>{a.href+='?client_reference_id=options-'+from;a.addEventListener('click',()=>T('checkout',{option:a.dataset.pay},['InitiateCheckout',{value:a.dataset.pay==='starter'?497:1497,currency:'USD'}]))});
+document.querySelectorAll('[data-e]').forEach(a=>a.addEventListener('click',()=>T(a.dataset.e)));$('free-btn').addEventListener('click',()=>T('free'));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)T('open',{option:d.id})}));
+let about='';document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>{about=b.dataset.ask;$('ask-line').textContent='What would you like to know about '+about+'?';$('other').open=true;$('other').scrollIntoView();$('f').message.focus({preventScroll:true})}));
+const pick=q.get('pick');if(['free','starter','monthly','other'].includes(pick))$(pick).open=true;
+const f=$('f'),m=$('msg');f.addEventListener('submit',async ev=>{ev.preventDefault();m.textContent='';if(f.company_url.value)return;
+ const v=k=>f[k].value.trim(),name=v('name'),email=v('email');
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Please add your name and a working email.';(name?f.email:f.name).focus();return}
+ const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'823c8dca-63fe-4064-9465-bb9369ca81e5',subject:'New options request'+' ('+from+')',from_name:'HyperImplement Website',replyto:email,name,email,phone:v('phone'),business:v('business'),message:v('message'),asking_about:about||'Not sure yet',came_from:from,form:'options',page:location.href})});
+  const d=await r.json();if(!d.success)throw 0;T('request',{option:about||'other'},['Lead',{content_name:'options'}]);$('ask').style.display='none';$('sent').style.display='block';$('sent').focus()}
+ catch(_){m.textContent="That didn't send. Check your connection and try again.";b.disabled=false;b.textContent='Send me my options'}});
+</script>
+</body></html>

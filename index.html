@@ -992,6 +992,13 @@
     .contact-alt summary { cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--text); }
     .contact-alt[open] summary { margin-bottom: 16px; }
     #claim, #book, #contact, section[id] { scroll-margin-top: 88px; }
+    .opt-rows { border-top: 1px solid rgba(0,0,0,0.16); margin-bottom: 26px; }
+    .opt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 17px 0; border-bottom: 1px solid rgba(0,0,0,0.16); color: var(--text); text-decoration: none; font-size: 16px; line-height: 1.4; }
+    .opt-row b { font-weight: 600; white-space: nowrap; }
+    .opt-row:hover { color: var(--accent-deep); } .opt-row:active { opacity: .6; }
+    .opt-row:focus-visible, .opt-talk a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    #book .btn-primary { justify-content: center; text-align: center; }
+    .opt-talk { font-size: 14px; color: var(--text-sec); margin-top: 18px; } .opt-talk a { text-decoration: underline; text-underline-offset: 3px; }
     /* Book pane */
     .book-perks { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
     .book-perk {
@@ -1837,7 +1844,7 @@
       <a href="#work">Real Work</a>
       <a href="blog/">Blog</a>
       <a href="about.html">About</a>
-      <a href="#book" class="nav-cta">Book a Strategy Call</a>
+      <a href="/options/?from=home" class="nav-cta">Explore my options</a>
     </div>
     <!-- Mobile hamburger -->
     <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
@@ -1850,7 +1857,7 @@
     <a href="#work" class="nav-mobile-link" onclick="closeMobileMenu()">Real Work</a>
     <a href="blog/" class="nav-mobile-link" onclick="closeMobileMenu()">Blog</a>
     <a href="about.html" class="nav-mobile-link" onclick="closeMobileMenu()">About</a>
-    <a href="#book" class="nav-mobile-link nav-mobile-cta" onclick="closeMobileMenu()">Book a Strategy Call</a>
+    <a href="/options/?from=home" class="nav-mobile-link nav-mobile-cta" onclick="closeMobileMenu()">Explore my options</a>
   </div>
 
   <!-- ═══ HERO ═══ -->
@@ -1891,7 +1898,7 @@
         </div>
         <div class="hero-cta-group reveal d4">
           <a href="#claim" class="btn-primary">Claim 3 Free Photos <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-          <a href="#book" class="btn-ghost-link">Book a Discovery Call</a>
+          <a href="/options/?from=home" class="btn-ghost-link">Explore my options</a>
         </div>
       </div>
     </div>
@@ -1931,7 +1938,7 @@
         <div class="howfree-step">
           <div class="howfree-num">3</div>
           <h4>You put it to work</h4>
-          <p>Everything is yours to post, advertise and use anywhere. Want it posted for you every day, or campaigns run for you? We map that out on a call.</p>
+          <p>Everything is yours to post, advertise and use anywhere. Want it posted for you every day, or campaigns run for you? Tell us and we&rsquo;ll send you a price.</p>
         </div>
       </div>
       <div style="text-align:center;margin-top:36px;" class="reveal">
@@ -2295,7 +2302,7 @@
     </div>
 
     <div class="pipeline-cta reveal">
-      <p><strong>Not sure where to start?</strong> Claim 3 free AI photos for your brand. Or <a href="#book">book a discovery call</a> and we&rsquo;ll map out a plan for your business together.</p>
+      <p><strong>Not sure where to start?</strong> Claim 3 free AI photos for your brand. Or <a href="/options/?from=home">explore your options</a> and see what each one costs.</p>
       <a href="#claim" class="btn-dark">Claim 3 Free Photos
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -2493,9 +2500,9 @@
           <div id="claim-success" class="form-success-panel" role="status">
             <div style="width:56px;height:56px;background:rgba(249,91,61,0.1);border:2px solid var(--border-acc);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px;">&#10003;</div>
             <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;">Request received.</div>
-            <p style="font-size:14px;color:var(--text-sec);">We&rsquo;ll make 3 product photos for your brand and email them to you. Want to talk it through? <a href="#book">Book a Discovery Call</a>.</p>
+            <p style="font-size:14px;color:var(--text-sec);">We&rsquo;ll make 3 product photos for your brand and email them to you. Want to see what else we can make? <a href="/options/?from=home">Explore my options</a>.</p>
           </div>
-          <noscript><p class="form-note">This form needs JavaScript. Email <a href="mailto:anthonyscollins21@gmail.com">anthonyscollins21@gmail.com</a> with your store URL, or book a time below.</p></noscript>
+          <noscript><p class="form-note">This form needs JavaScript. Email <a href="mailto:anthonyscollins21@gmail.com">anthonyscollins21@gmail.com</a> with your store URL.</p></noscript>
 
           <details class="contact-alt">
             <summary>Or send a message</summary>
@@ -2548,30 +2555,17 @@
         </div>
 
         <div class="contact-book-wrap reveal d1" id="book">
-          <div class="contact-pane-label">Or talk first</div>
-          <div class="contact-pane-title">Book a Discovery Call</div>
-          <p class="contact-pane-sub">30 minutes. Free. Bring a product and we&rsquo;ll talk through the photos, the ads, and the UGC.</p>
-          <div class="book-perks">
-            <div class="book-perk">
-              <div class="book-perk-bar"></div>
-              <div class="book-perk-content">
-                <h5>3 free product photos</h5>
-                <p>Send the store on the form, or bring it to the call. We make them for your brand.</p>
-              </div>
-            </div>
-            <div class="book-perk">
-              <div class="book-perk-bar"></div>
-              <div class="book-perk-content">
-                <h5>A real conversation</h5>
-                <p>30 minutes with Anthony. You leave knowing what we&rsquo;d make next.</p>
-              </div>
-            </div>
+          <div class="contact-pane-label">Or look around first</div>
+          <div class="contact-pane-title">Explore your options</div>
+          <p class="contact-pane-sub">See what you get and what it costs. Nothing starts until you say so.</p>
+          <div class="opt-rows">
+          <a class="opt-row" href="/options/?from=home&amp;pick=free"><span>Try one ad first</span><b>Free</b></a>
+          <a class="opt-row" href="/options/?from=home&amp;pick=starter"><span>A few ads to run now</span><b>$497 once</b></a>
+          <a class="opt-row" href="/options/?from=home&amp;pick=monthly"><span>New ads every month</span><b>$1,497 a month</b></a>
+          <a class="opt-row" href="/options/?from=home&amp;pick=other"><span>Something else, or not sure</span><b>Just ask</b></a>
           </div>
-          <div class="calendly-wrap" id="calendly-container">
-            <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Book a Discovery Call</div>
-            <p style="font-size:13px;color:var(--text-sec);max-width:280px;line-height:1.6;margin-bottom:14px;">30 minutes, free. The calendar loads here. You can also open it on Calendly.</p>
-            <a class="btn-primary" href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=website&amp;utm_campaign=3-free-product-photos">Book a Discovery Call</a>
-          </div>
+          <a class="btn-primary" href="/options/?from=home">Explore my options</a>
+          <p class="opt-talk">If talking is easier, <a href="https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1&amp;utm_source=website&amp;utm_campaign=home">pick a time that suits you</a>.</p>
         </div>
 
       </div>
@@ -2605,7 +2599,7 @@
           <h5>Connect</h5>
           <a href="https://www.youtube.com/@AnthonyImplements" target="_blank" rel="noopener">@anthonyimplements</a>
           <a href="#claim">Claim 3 Free Photos</a>
-          <a href="#book">Book a Discovery Call</a>
+          <a href="/options/?from=home">Explore my options</a>
           <a href="mailto:anthonyscollins21@gmail.com">Email Anthony</a>
         </div>
       </div>
@@ -3086,39 +3080,6 @@
         showFormError('contact-error', FORM_ERROR);
       }
     }
-
-    // CALENDLY — inline embed. Fallback link in the HTML stays until the widget loads,
-    // including when JavaScript is off. A saved ad style still rides along as utm_content.
-    const CALENDLY_URL = 'https://calendly.com/anthonyscollins21/30min?hide_gdpr_banner=1';
-    let calendlyReady = false;
-    function renderCalendly(adStyle) {
-      if (typeof Calendly === 'undefined') return;
-      const c = document.getElementById('calendly-container');
-      if (!c) return;
-      let url = CALENDLY_URL;
-      if (adStyle) url += '&utm_campaign=free-ai-ad&utm_source=website&utm_content=' + encodeURIComponent(adStyle);
-      else url += '&utm_source=website&utm_campaign=3-free-product-photos';
-      c.innerHTML = '';
-      c.className = 'calendly-embed-live';
-      Calendly.initInlineWidget({ url: url, parentElement: c });
-    }
-    (function loadCalendly(){
-      const c = document.getElementById('calendly-container');
-      if (!c) return;
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = 'https://assets.calendly.com/assets/external/widget.css';
-      document.head.appendChild(link);
-      const s = document.createElement('script');
-      s.src = 'https://assets.calendly.com/assets/external/widget.js';
-      s.onload = function () {
-        calendlyReady = true;
-        var saved = '';
-        try { saved = localStorage.getItem('hi_ad_choice') || ''; } catch (err) {}
-        renderCalendly(saved);
-      };
-      document.body.appendChild(s);
-    })();
 
     // SMOOTH SCROLL
     document.querySelectorAll('a[href^="#"]').forEach(a=>{
